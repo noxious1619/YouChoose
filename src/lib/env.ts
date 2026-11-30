@@ -2,9 +2,9 @@ import { z } from "zod";
 
 const publicEnvSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z
-    .httpUrl()
+    .url({ protocol: /^https?$/ })
     .refine((value) => !value.endsWith("/"), "NEXT_PUBLIC_SITE_URL must not end with a slash"),
-  NEXT_PUBLIC_SUPABASE_URL: z.httpUrl(),
+  NEXT_PUBLIC_SUPABASE_URL: z.url({ protocol: /^https?$/ }),
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(1),
 });
 

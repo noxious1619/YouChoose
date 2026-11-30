@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { getPublicEnv } from "@/lib/env";
+import type { Database } from "@/types/database";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,7 @@ const NO_STORE_HEADERS = {
 export async function GET() {
   try {
     const env = getPublicEnv();
-    const supabase = createClient(
+    const supabase = createClient<Database>(
       env.NEXT_PUBLIC_SUPABASE_URL,
       env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
       {
@@ -30,7 +31,6 @@ export async function GET() {
 
     return NextResponse.json({ ok: true }, { status: 200, headers: NO_STORE_HEADERS });
   } catch {
-    // Graceful 503 when local DB/env is not provisioned yet (e.g. Phase 0 before Phase 1).
     return NextResponse.json({ ok: false }, { status: 503, headers: NO_STORE_HEADERS });
   }
 }
