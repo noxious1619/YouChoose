@@ -9,7 +9,7 @@ This document registers all **37 Google Stitch screens** (`#1–#37`) as visual 
 
 1. **`AGENTS.md` and `docs/01–04` (plus `docs/decisions-log.md`) are the final authority.** Stitch screens are visual layout and *Tactile Kitchen* aesthetic references only.
 2. **Strip hallucinations in code:** Any feature, field, button, or copy in a Stitch frame that conflicts with `AGENTS.md` §7–8 (`NN-*`, "Do Not Build") or `docs/01–04` **must be stripped or corrected** per §2 below.
-3. **Brand constant (`AGENTS.md` §1):** Display only `APP_NAME = "Mealwise"` (imported from `src/lib/constants.ts`). Strip or ignore any stray label such as `"YouChoose"` in Stitch outputs.
+3. **Brand constant (`AGENTS.md` §1):** Display only `APP_NAME = "YouChoose"` (imported from `src/lib/constants.ts`). Strip any stray legacy or alternate brand labels from Stitch outputs.
 4. **WCAG AA button contrast (`04` §2 & §10):** Buttons with bright `#58CC02` Leaf fill **always** use dark forest green `#0F2E00` text/icons (never white text on `#58CC02`). Sky `#1CB0F6` uses `#06283D`; Sun `#FFC800` uses `#3A2B00`; Danger confirm `#D92F2F` uses white `#FFFFFF`.
 5. **Light theme & zero progression (`NN-10`):** Light theme only (`#FFFFFF` / `#F7F7F7`). Zero XP bars, streaks, hearts, gems, badges, stats bars, or celebration screens.
 
@@ -39,27 +39,27 @@ Status legend:
 | **13** | Dish Detail · Empty Draft Recipe | `S7` (`/dishes/new` starter state) | Phase 5 | **KEEP — Apply Fixes in Code** | Treat as `S7` empty New Dish form (not `S6` Dish Detail); enforce `01` S7 field rules. |
 | **14** | Plan Schedule · Empty Recipe Pool | `S8` / `S9` (0-dishes state) | Phase 6 | **KEEP — Apply Fixes in Code** | Enforce `04` §9.2 copy: `"Add a few dishes first"` / `"Plans are built from your dishes."` + `"Add dish"`. |
 | **15** | Dishes · No Dishes Saved | `S5` (0-dishes empty state) | Phase 5 | **KEEP — Apply Fixes in Code** | Strip illustration/mascot and `"import starter recipes"`; use 96 px `tint` tile + `40 px` icon, `"Add your first dish"`, and `"Add dish"`. |
-| **16** | Empty States Suite 2 · Mealwise | `S5`, `S10`, `S11` empty cues | Phases 5–7 | **KEEP — Apply Fixes in Code** | Reference visual layout for empty groceries/search/slots only; strip `"Cleared history"` and `"Initial setup"`. |
-| **17** | Empty & Filter States · Mealwise Mobile | `S5` (`"No dishes match"`) | Phase 5 | **KEEP — Apply Fixes in Code** | Replace dietary/meal-filter copy with `"No dishes match"` / `"Try a different word or remove a tag filter."` / `"Clear filters"`. |
-| **18** | More Sheet & Modal States · Mealwise | `AppShell` More sheet + `S7` inline `+ New tag` | Phases 3, 5 | **KEEP — Clean** | More sheet items: `Templates · Tags · Settings · Sign out`; inline tag modal uses 8-hue `ColorSwatchPicker`. |
-| **19** | Settings · Mealwise | `S16` (`/settings`) | Phase 3 | **KEEP — Apply Fixes in Code** | **Major content fix:** strip household servings, dietary restrictions, unit preferences, notifications; build strictly `Display name` + `Save name`, read-only `Email`, `Send password reset email`, `Sign out`, and `Danger zone: Delete account`. |
-| **20** | Tags Manager · Mealwise | `S15` (`/tags`) | Phase 4 | **KEEP — Apply Fixes in Code** | Strip dietary/prep tags; split into **Built-in** (6 locked system tags with lock icon, no edit/delete) and **Your tags** (custom tags). |
-| **21** | Template Editor · Mealwise | `S14` (`/templates/new`, `[id]`) | Phase 4 | **KEEP — Apply Fixes in Code** | Redesign content to **1-day ordered tag slots** (1–12), `↑`/`↓`/`✕` buttons (**no drag handles**), grouped summary line, `"Use as my default"` switch. |
-| **22** | Templates · Mealwise | `S13` (`/templates`) | Phase 4 | **KEEP — Apply Fixes in Code** | Redesign from weekly/monthly gallery + favorites to user's personal daily templates + `"Default"` badge + `⋯` menu (`Edit, Make default, Delete`). |
-| **23** | New Plan · Mealwise | `S9` (`/plans/new`) | Phase 6 | **KEEP — Apply Fixes in Code** | Strip `"generation mode preferences"`; add live per-slot Pool Preview (0/1-dish warnings), local `Start date`, and auto-name placeholder. |
-| **24** | Plans · Mealwise | `S8` (conflicting hub) | — | **ARCHIVE — Do Not Use** | Invented archives and duplicate top-level nav hub inside `/plans`; use fixed `#6` instead. |
-| **25** | Edit Dish · Mealwise | `S7` (`/dishes/new`, `[id]/edit`) | Phase 5 | **KEEP — Apply Fixes in Code** | Ensure 4-way `g \| ml \| pcs \| pinch` picker, quantity hidden/`"a pinch"` for `pinch`, plain-text instructions, photo `Replace`/`Remove`, autocomplete, duplicate warning, YouTube URL. |
-| **26** | Forgot Password · Mealwise | `S3` (`/forgot-password`) | Phase 3 | **KEEP — Apply Fixes in Code** | Add post-submit `"If an account exists, we've sent a link"` banner (`01` S3). |
-| **27** | Reset Password · Mealwise | `S4` (`/reset-password`) | Phase 3 | **KEEP — Apply Fixes in Code** | Simplify password complexity rules to `"Use at least 8 characters."` + confirm match (`01` S4). |
-| **28** | Sign Up · Mealwise | `S2` (`/signup`) | Phase 3 | **KEEP — Apply Fixes in Code** | Strip terms/privacy disclosures & profile-setup handoff; add `"Continue with Google"`, optional `Display name`, and `"Check your inbox"` panel. |
-| **29** | Login · Mealwise | `S1` (`/login`) | Phase 3 | **KEEP — Apply Fixes in Code** | Add `"Continue with Google"` button and unconfirmed-email resend inline state (`01` S1). |
+| **16** | Empty States Suite 2 · YouChoose | `S5`, `S10`, `S11` empty cues | Phases 5–7 | **KEEP — Apply Fixes in Code** | Reference visual layout for empty groceries/search/slots only; strip `"Cleared history"` and `"Initial setup"`. |
+| **17** | Empty & Filter States · YouChoose Mobile | `S5` (`"No dishes match"`) | Phase 5 | **KEEP — Apply Fixes in Code** | Replace dietary/meal-filter copy with `"No dishes match"` / `"Try a different word or remove a tag filter."` / `"Clear filters"`. |
+| **18** | More Sheet & Modal States · YouChoose | `AppShell` More sheet + `S7` inline `+ New tag` | Phases 3, 5 | **KEEP — Clean** | More sheet items: `Templates · Tags · Settings · Sign out`; inline tag modal uses 8-hue `ColorSwatchPicker`. |
+| **19** | Settings · YouChoose | `S16` (`/settings`) | Phase 3 | **KEEP — Apply Fixes in Code** | **Major content fix:** strip household servings, dietary restrictions, unit preferences, notifications; build strictly `Display name` + `Save name`, read-only `Email`, `Send password reset email`, `Sign out`, and `Danger zone: Delete account`. |
+| **20** | Tags Manager · YouChoose | `S15` (`/tags`) | Phase 4 | **KEEP — Apply Fixes in Code** | Strip dietary/prep tags; split into **Built-in** (6 locked system tags with lock icon, no edit/delete) and **Your tags** (custom tags). |
+| **21** | Template Editor · YouChoose | `S14` (`/templates/new`, `[id]`) | Phase 4 | **KEEP — Apply Fixes in Code** | Redesign content to **1-day ordered tag slots** (1–12), `↑`/`↓`/`✕` buttons (**no drag handles**), grouped summary line, `"Use as my default"` switch. |
+| **22** | Templates · YouChoose | `S13` (`/templates`) | Phase 4 | **KEEP — Apply Fixes in Code** | Redesign from weekly/monthly gallery + favorites to user's personal daily templates + `"Default"` badge + `⋯` menu (`Edit, Make default, Delete`). |
+| **23** | New Plan · YouChoose | `S9` (`/plans/new`) | Phase 6 | **KEEP — Apply Fixes in Code** | Strip `"generation mode preferences"`; add live per-slot Pool Preview (0/1-dish warnings), local `Start date`, and auto-name placeholder. |
+| **24** | Plans · YouChoose | `S8` (conflicting hub) | — | **ARCHIVE — Do Not Use** | Invented archives and duplicate top-level nav hub inside `/plans`; use fixed `#6` instead. |
+| **25** | Edit Dish · YouChoose | `S7` (`/dishes/new`, `[id]/edit`) | Phase 5 | **KEEP — Apply Fixes in Code** | Ensure 4-way `g \| ml \| pcs \| pinch` picker, quantity hidden/`"a pinch"` for `pinch`, plain-text instructions, photo `Replace`/`Remove`, autocomplete, duplicate warning, YouTube URL. |
+| **26** | Forgot Password · YouChoose | `S3` (`/forgot-password`) | Phase 3 | **KEEP — Apply Fixes in Code** | Add post-submit `"If an account exists, we've sent a link"` banner (`01` S3). |
+| **27** | Reset Password · YouChoose | `S4` (`/reset-password`) | Phase 3 | **KEEP — Apply Fixes in Code** | Simplify password complexity rules to `"Use at least 8 characters."` + confirm match (`01` S4). |
+| **28** | Sign Up · YouChoose | `S2` (`/signup`) | Phase 3 | **KEEP — Apply Fixes in Code** | Strip terms/privacy disclosures & profile-setup handoff; add `"Continue with Google"`, optional `Display name`, and `"Check your inbox"` panel. |
+| **29** | Login · YouChoose | `S1` (`/login`) | Phase 3 | **KEEP — Apply Fixes in Code** | Add `"Continue with Google"` button and unconfirmed-email resend inline state (`01` S1). |
 | **30** | Dish Detail · Palak Paneer | `S6` (`/dishes/[id]`) | Phase 5 | **KEEP — Apply Fixes in Code** | Strip `prep time` & numbered cook-mode steps; add `Servings` `PeopleToggle`, `pcs` + `"a pinch"`, `YouTubeFacade`, `Edit`/`Delete`. |
 | **31** | Gross Grocery List | `S11` (duplicate) | — | **ARCHIVE — Do Not Use** | Hallucinated supermarket aisle grouping & instant sharing links (`AGENTS.md` §8). |
 | **32** | Plan Schedule · Week of 1 Dec | `S10` (`/plans/[id]` Schedule tab) | Phase 6 | **KEEP — Apply Fixes in Code** | Replace Breakfast/Lunch/Dinner with slot `TagChip`s; strip status indicators; add `Schedule \| Groceries` tabs, empty-slots banner + `"Fill empty slots"`, `⋯` menus, `+ Add meal`, `DEC-001` Download Plan, `DEC-002` Edit toggle. |
 | **33** | Your Dishes · Recipe Dictionary | `S5` (`/dishes`) | Phase 5 | **KEEP — Apply Fixes in Code** | Strip `prep time` & card Edit/Plan buttons; add `"Has {ingredient}"`, `Match: Any \| All`, `A–Z \| Newest \| Best match` sort, `Soup` placeholder. |
 | **34** | Design System: Tactile Kitchen | `04` Tokens & Primitives | Phase 3 | **KEEP — Clean** | Enforce `#0F2E00` dark ink on `#58CC02` Leaf buttons (never white text on bright green). |
-| **35** | Swap Dish Picker (`SwapDishPicker`) | `S10` Slot Swap Sheet / Dialog | Phase 6 | **KEEP — Clean** | Canonical `#35` (strip any stray `"YouChoose"` brand label; use `APP_NAME = "Mealwise"`). |
-| **36** | 404 / Not Found Screen | Global `not-found.tsx` & `S6`/`S10` 404 | Phases 3, 5, 6 | **KEEP — Clean** | Canonical `#36` (strip any stray `"YouChoose"` label; enforce `APP_NAME = "Mealwise"` and `#0F2E00` on `#58CC02`). |
+| **35** | Swap Dish Picker (`SwapDishPicker`) | `S10` Slot Swap Sheet / Dialog | Phase 6 | **KEEP — Clean** | Canonical `#35` (enforce `APP_NAME = "YouChoose"`; strip any non-YouChoose label from Stitch). |
+| **36** | 404 / Not Found Screen | Global `not-found.tsx` & `S6`/`S10` 404 | Phases 3, 5, 6 | **KEEP — Clean** | Canonical `#36` (enforce `APP_NAME = "YouChoose"` and `#0F2E00` on `#58CC02`; strip any non-YouChoose label). |
 | **37** | Top-Level Groceries Empty State | `S12` (`/groceries` with 0 plans) | Phase 7 | **KEEP — Clean** | Canonical `#37` (wire primary CTA to `/plans/new`, or `/dishes/new` with `S8` copy when user also has 0 dishes). |
 
 ---
@@ -85,7 +85,7 @@ Status legend:
 ### `#36` — 404 / Not Found Screen (`not-found.tsx`)
 - **Maps to:** Global `src/app/not-found.tsx` and missing resource states on `S6` (`/dishes/[id]`) & `S10` (`/plans/[id]`) (`Phases 3, 5, 6`).
 - **Visual Spec:**
-  - Top App Bar: Tactile `←` Back icon button and `APP_NAME` (`"Mealwise"`) branding (never `"YouChoose"`).
+  - Top App Bar: Tactile `←` Back icon button and `APP_NAME` (`"YouChoose"`) branding (strip any stray placeholder app name).
   - Centered zero-clutter block: `96 px` rounded-square pastel tile with crisp `40 px` line icon (zero mascots), muted `"404"` pill badge, bold heading `"Dish not found"` (parameterized for `"Plan not found"` or `"Page not found"` by route), 2-line body `"This dish may have been deleted, or the link is no longer valid."`, primary 3D tactile green button `"Back to Dishes"` (`#58CC02` fill, `#0F2E00` dark green ink, `2 px` border, `4 px` hard depth shadow), and secondary tactile button `"Go to Plans"` directly below.
   - Persistent 4-tab bottom nav (`Dishes · Plans · Groceries · More`) on mobile within `(app)` shell.
 
@@ -109,7 +109,7 @@ Never pull layout cues, buttons, copy, or data fields from these **7 archived sc
 | **#9** | Week Plan — Edit | Buffered Save/Discard bar conflicts with `03` §6.6 immediate slot mutations and `DEC-002`. |
 | **#10** | Week Plan — View | Superseded by `#32` + `DEC-002`. |
 | **#11** | Day Plan — Edit | Hardcoded Breakfast/Lunch/Dinner + buffered Save bar conflict with `01` S10, `03` §6.6, and `DEC-002`. |
-| **#24** | Plans · Mealwise | Conflicting hub inventing archives and duplicating top-level nav (`04` §6.1); use fixed `#6`. |
+| **#24** | Plans · YouChoose | Conflicting hub inventing archives and duplicating top-level nav (`04` §6.1); use fixed `#6`. |
 | **#31** | Gross Grocery List | Violates `AGENTS.md` §8: supermarket aisle grouping and sharing links. |
 
 ---

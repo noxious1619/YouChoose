@@ -29,3 +29,16 @@ Dated architectural and product scope decisions resolving ambiguities or approve
      - **View Mode (calm reading/cooking view):** Renders Day (`#12`), Week (`#32`), or Month (`#8` / `04` §5.6 day rows) slots with tag chips, dish photos, and tap-to-open recipe (`/dishes/[id]`) while hiding `+ Add meal`, slot `⋯` menus, and empty-slot edit controls.
      - **Edit Mode:** Exposes the empty-slots banner + `"Fill empty slots"`, slot `⋯` menus (`Swap dish` via `SwapDishPicker` `#35`, `Reroll` / `"Pick for me"`, `View recipe`, `Remove meal`), empty-slot tap targets, and `+ Add meal`.
   3. Every mutation inside Edit Mode **still persists immediately** via `docs/03` §6.6 atomic slot endpoints with optimistic UI updates/rollback—requiring zero schema or API changes.
+
+---
+
+## DEC-003 — Official Application Name Standardized to YouChoose
+
+- **Date:** 2026-11-30
+- **Status:** Approved
+- **Affects:** `AGENTS.md`, `README.md`, `package.json`, `supabase/config.toml`, `src/lib/constants.ts`, `docs/01-product-spec.md`, `docs/04-ui-ux-design-system.md`, `docs/05-architecture-and-deployment.md`, `docs/06-implementation-roadmap.md`, `docs/07-stitch-design-catalog.md`
+- **Context:** The application was standardized on the **YouChoose** brand across the GitHub repository, Stitch outputs, and product specs.
+- **Decision:**
+  1. Set `export const APP_NAME = "YouChoose";` in `src/lib/constants.ts` as the single source of truth for runtime display text (never hard-coded elsewhere in `src/`).
+  2. Standardize repository/project identifiers (`package.json` `"name": "youchoose"`, `supabase/config.toml` `project_id = "youchoose"`, `README.md`, and all `docs/`).
+  3. In `docs/07-stitch-design-catalog.md`, replace the prior brand-stripping rule so `"YouChoose"` is kept and any conflicting legacy brand label in Stitch mockups is stripped.

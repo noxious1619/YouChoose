@@ -1,4 +1,4 @@
-export const APP_NAME = "Mealwise";
+export const APP_NAME = "YouChoose";
 
 export const UNIT_ORDER = ["g", "ml", "pcs", "pinch"] as const;
 export type IngredientUnit = (typeof UNIT_ORDER)[number];

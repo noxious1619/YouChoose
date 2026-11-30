@@ -1,4 +1,4 @@
-# AGENTS.md — Mealwise
+# AGENTS.md — YouChoose
 
 > Master context for Antigravity. Always-on. Read fully before every task. Detailed specs live in `docs/`. Do not paste the docs into context wholesale; open the one you need (see §2).
 
@@ -6,7 +6,7 @@
 
 ## 1. What we are building
 
-**Mealwise** is a deployed, multi-user, responsive web app (laptop and phone browsers) for cooking and meal planning. Three capabilities:
+**YouChoose** is a deployed, multi-user, responsive web app (laptop and phone browsers) for cooking and meal planning. Three capabilities:
 
 1. **Recipe Dictionary** — each user keeps their own dishes (name, one photo, ingredients stored for **1 person**, instructions, tags, optional YouTube link) with instant search over dish names **and** ingredient names, plus multi-tag filtering.
 2. **Meal Schedule Generator** — the user defines a **daily template** as an ordered list of tag slots (e.g. Heavy Meal, Light Meal, Light Meal, Shake). The app generates a **Day (1)**, **Week (7)** or **Month (30)** plan from matching dishes with anti-repeat rules. Every slot can be swapped, rerolled, added or removed afterwards.
@@ -14,7 +14,7 @@
 
 **Visual identity:** Duolingo-inspired — bright, playful, chunky rounded cards, tactile bouncy 3D buttons. **No gamification progression of any kind.** Full spec in `docs/04-ui-ux-design-system.md`.
 
-The display name is one constant, `APP_NAME = "Mealwise"` in `src/lib/constants.ts`. Never hard-code the name elsewhere.
+The display name is one constant, `APP_NAME = "YouChoose"` in `src/lib/constants.ts`. Never hard-code the name elsewhere.
 
 ---
 

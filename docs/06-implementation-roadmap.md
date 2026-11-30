@@ -1,7 +1,7 @@
 # 06 — Implementation Roadmap
 
 Status: v1 · Owner: engineering · Companion docs: `AGENTS.md`, `01`–`05`.
-Antigravity builds Mealwise strictly in the phase order below (`AGENTS.md` §6 rule 14: **1 phase = 1 branch = 1 PR**).
+Antigravity builds YouChoose strictly in the phase order below (`AGENTS.md` §6 rule 14: **1 phase = 1 branch = 1 PR**).
 
 ---
 
@@ -48,7 +48,7 @@ Every `AC-*` criterion from `01` §7 is explicitly gated to one or more phases:
 - **Deliverables:**
   1. Initialize Next.js 16.x (latest 16.x patch ≥ Aug 2026 security release), React 19.2, TypeScript `strict: true`, `pnpm`, `.nvmrc` (`22`), `package.json` `engines` and all exact scripts from `AGENTS.md` §4 (`dev`, `build`, `start`, `lint`, `typecheck`, `test`, `test:int`, `test:e2e`, `db:start`, `db:stop`, `db:reset`, `db:types`, `db:push`, `check`).
   2. Configure ESLint flat config (`eslint-config-next`, max warnings `0`), Prettier, Tailwind CSS v4, Vitest (separate unit and integration configs or workspace projects), and Playwright.
-  3. Create `.env.example` (`AGENTS.md` §9), `.gitignore` (ignore `.env.local`, `.next`, `playwright-report`, `test-results`), `src/lib/env.ts` (public + server Zod env validation per `05` §5.2), and `src/lib/constants.ts` (`APP_NAME = "Mealwise"`, limits from `01` §4, `UNIT_ORDER`, `TAG_COLORS`, `SYSTEM_TAG_IDS`).
+  3. Create `.env.example` (`AGENTS.md` §9), `.gitignore` (ignore `.env.local`, `.next`, `playwright-report`, `test-results`), `src/lib/env.ts` (public + server Zod env validation per `05` §5.2), and `src/lib/constants.ts` (`APP_NAME = "YouChoose"`, limits from `01` §4, `UNIT_ORDER`, `TAG_COLORS`, `SYSTEM_TAG_IDS`).
   4. Configure `next.config.ts` with security headers and dynamic CSP (`05` §6.2).
   5. Initialize Supabase CLI (`supabase/config.toml`) and empty `supabase/seed.sql`.
   6. Implement `src/app/globals.css` (all `@theme` design tokens from `04` §11), `src/app/layout.tsx` (Nunito 600/700/800/900 via `next/font/google`, `<html lang="en">`), and `src/app/api/health/route.ts` (`03` §6.9).
@@ -243,7 +243,7 @@ Every `AC-*` criterion from `01` §7 is explicitly gated to one or more phases:
      - `/api/v1/plans/:id/grocery/checked` (`PUT` server intersection pruning stale keys + persisting `checked_grocery_keys`)
   2. TanStack Query hook (`useGrocery.ts`): client-side instant People rescaling over `baseQuantity` (`03` §7.3) + background `PATCH /plans/:id` with rollback + 400 ms debounced `PUT .../checked`.
   3. Screens:
-     - `S11` (`/plans/[id]/groceries`): Sticky `PeopleToggle` card (`1 2 3 4+` + stepper `4–20`), sorted unchecked items (`g, ml, pcs, pinch`), `pinch` rule (`Salt (pinch)` unscaled with no quantity), **Got it (n)** checked section with smooth collapse/fade, `leaf-tint` highlight flash when quantities change, **Copy list** (plain text `03` §7.4) & **Uncheck all**, `"Totals only. Mealwise doesn't track what you already have."` footer, empty state when plan has 0 filled slots.
+     - `S11` (`/plans/[id]/groceries`): Sticky `PeopleToggle` card (`1 2 3 4+` + stepper `4–20`), sorted unchecked items (`g, ml, pcs, pinch`), `pinch` rule (`Salt (pinch)` unscaled with no quantity), **Got it (n)** checked section with smooth collapse/fade, `leaf-tint` highlight flash when quantities change, **Copy list** (plain text `03` §7.4) & **Uncheck all**, `"Totals only. YouChoose doesn't track what you already have."` footer, empty state when plan has 0 filled slots.
      - `S12` (`/groceries`): Server redirect to `/plans/{mostRecentlyUpdatedPlanId}/groceries`, or S8 empty state when no plans exist.
   4. Integration tests (`tests/integration/groceries.test.ts`): multi-occurrence summation, separate rows for same name in different units (`NN-05`), `pinch` single row regardless of count/People (`NN-06`), `?people=` preview vs saved `peopleCount`, `PUT .../checked` pruning stale keys after slot edit, cross-user `404`.
 - **Verification Checklist:**

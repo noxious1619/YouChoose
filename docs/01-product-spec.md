@@ -7,7 +7,7 @@ Where this document says "see 03/04", the referenced document holds the exact de
 
 ## 1. Purpose and scope
 
-Mealwise lets a person (a) keep a personal dictionary of dishes, (b) generate a Day / Week / Month meal plan from a daily template of tag slots, and (c) instantly get a gross grocery list scaled for the number of people eating.
+YouChoose lets a person (a) keep a personal dictionary of dishes, (b) generate a Day / Week / Month meal plan from a daily template of tag slots, and (c) instantly get a gross grocery list scaled for the number of people eating.
 
 ### 1.1 In scope (v1)
 
@@ -228,7 +228,7 @@ Behavior:
 - **Actions:** **Copy list** (plain text, one item per line, `Name — qty unit`, pinch lines `Name (pinch)`), **Uncheck all** (hidden when none checked).
 - **Behavior:** toggling People rescales instantly on the client (base-1 quantities × people) and saves via `PATCH /plans/:id` in the background (rollback on error). Check state saves per toggle (debounced 400 ms, `PUT …/grocery/checked`).
 - **Empty:** plan has no planned dishes → "Nothing to buy yet. Pick dishes for your meals first." with link to Schedule.
-- **Footer note:** "Totals only. Mealwise doesn't track what you already have."
+- **Footer note:** "Totals only. YouChoose doesn't track what you already have."
 
 ### S12 Groceries shortcut — `/groceries`
 - Redirects to `/plans/{mostRecentlyUpdatedPlanId}/groceries`; with no plans shows the S8 empty state.

@@ -7,7 +7,7 @@ This document defines the production runtime architecture, stack rationale, auth
 
 ## 1. System architecture overview
 
-Mealwise runs as a **single Next.js 16 full-stack application** deployed to **Vercel**, backed by **Supabase** (managed Postgres, Auth, and private Storage). No separate backend server, job queue, or ORM is required in v1.
+YouChoose runs as a **single Next.js 16 full-stack application** deployed to **Vercel**, backed by **Supabase** (managed Postgres, Auth, and private Storage). No separate backend server, job queue, or ORM is required in v1.
 
 ```mermaid
 flowchart LR

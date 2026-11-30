@@ -286,7 +286,7 @@ Legend: `[ ]` button · `( )` chip · `{ }` input · `▣` selected · `│ ─ 
 ```
 ┌────────────────────────────┐
 │        [Soup tile]         │
-│        Mealwise            │   display, leaf-ink
+│        YouChoose           │   display, leaf-ink
 │  Plan meals. Shop once.    │   body, wolf
 │                            │
 │  Email     {            } │
@@ -323,7 +323,7 @@ Mobile (360):
 Desktop (≥ 1024):
 ```
 ┌──────────┬────────────────────────────────────────────────────┐
-│ Mealwise │ Your dishes · 12                      [ ＋ Add dish ]│
+│ YouChoose│ Your dishes · 12                      [ ＋ Add dish ]│
 │          │ {🔍 Search dishes or ingredients            ✕}[A–Z▾]│
 │ ▣ Dishes │ (Heavy Meal)(Light Meal)(Shake)(Juice)…  Match: Any│
 │ Plans    │ ┌───────┐ ┌───────┐ ┌───────┐ ┌───────┐            │
@@ -482,8 +482,9 @@ Hierarchy: `PlanPage > PlanHeader(Menu) > Tabs > (ScheduleTab | GroceriesTab)`; 
 │ Got it (1)                   │
 │ [☑] Water .........  750 ml  │
 │ [Copy list]  Uncheck all     │
-│ Totals only. Mealwise doesn't│
-│ track what you already have. │
+│ Totals only. YouChoose       │
+│ doesn't track what you       │
+│ already have.                │
 └──────────────────────────────┘
 ```
 Desktop: list in a centered card (max-w 720); People card on top; actions to the right of the summary line.
@@ -573,9 +574,9 @@ Voice: plain, friendly, specific. Sentence case. Errors state the problem and th
 ### 9.2 Empty states
 | Screen | Title | Body | Button |
 |---|---|---|---|
-| Dishes (none) | Add your first dish | Save a few dishes and Mealwise can plan your meals. | Add dish |
+| Dishes (none) | Add your first dish | Save a few dishes and YouChoose can plan your meals. | Add dish |
 | Dishes (no matches) | No dishes match | Try a different word or remove a tag filter. | Clear filters |
-| Plans (none, has dishes) | Plan your first week | Pick a template and Mealwise fills each day for you. | New plan |
+| Plans (none, has dishes) | Plan your first week | Pick a template and YouChoose fills each day for you. | New plan |
 | Plans (none, no dishes) | Add a few dishes first | Plans are built from your dishes. | Add dish |
 | Templates (none) | Create a daily template | Say how many meals you eat each day and which tag each one uses. | New template |
 | Groceries (no dishes in plan) | Nothing to buy yet | Pick dishes for your meals first. | Back to schedule |
@@ -587,7 +588,7 @@ Voice: plain, friendly, specific. Sentence case. Errors state the problem and th
 - Single-dish warning: "Only one dish has the tag {Tag}, so it repeats."
 - Dish form tag hint: "Add a tag so this dish can be picked for meal plans."
 - Ingredient duplicate: "{Name} ({unit}) appears twice. They'll be added together."
-- Groceries footer: "Totals only. Mealwise doesn't track what you already have."
+- Groceries footer: "Totals only. YouChoose doesn't track what you already have."
 - Dish detail label: "Per person" / "For {n} people".
 - New plan, empty pool: "No dishes with this tag. These meals will stay empty."
 
