@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  /* Hue roles (docs/04 §2 & §11) */
+  --color-leaf-tint: #e5f8cc;
+  --color-leaf-face: #58cc02;
+  --color-leaf-depth: #58a700;
+  --color-leaf-ink: #346b00;
+  --color-leaf-on: #0f2e00;
+
+  --color-sky-tint: #ddf4ff;
+  --color-sky-face: #1cb0f6;
+  --color-sky-depth: #1899d6;
+  --color-sky-ink: #0f6aa6;
+  --color-sky-on: #06283d;
+
+  --color-tomato-tint: #ffdfe0;
+  --color-tomato-face: #ff4b4b;
+  --color-tomato-depth: #ea2b2b;
+  --color-tomato-ink: #b3261e;
+  --color-tomato-on: #3a0000;
+
+  --color-sun-tint: #fff5cc;
+  --color-sun-face: #ffc800;
+  --color-sun-depth: #e5b400;
+  --color-sun-ink: #7a5c00;
+  --color-sun-on: #3a2b00;
+
+  --color-tangerine-tint: #ffebcc;
+  --color-tangerine-face: #ff9600;
+  --color-tangerine-depth: #e58700;
+  --color-tangerine-ink: #8f4a00;
+  --color-tangerine-on: #3d1f00;
+
+  --color-grape-tint: #f3e3ff;
+  --color-grape-face: #ce82ff;
+  --color-grape-depth: #a568cc;
+  --color-grape-ink: #7a2fb5;
+  --color-grape-on: #2a0f40;
+
+  --color-bubblegum-tint: #ffe3f5;
+  --color-bubblegum-face: #ff86d0;
+  --color-bubblegum-depth: #d96db0;
+  --color-bubblegum-ink: #a8246f;
+  --color-bubblegum-on: #4a0b2d;
+
+  --color-teal-tint: #d4f7ee;
+  --color-teal-face: #00cd9c;
+  --color-teal-depth: #00a87f;
+  --color-teal-ink: #00775a;
+  --color-teal-on: #00281f;
+
+  --color-danger-face: #d92f2f;
+  --color-danger-depth: #a81e1e;
+
+  --color-disabled-face: #e5e5e5;
+  --color-disabled-depth: #cfcfcf;
+
+  /* Neutrals (docs/04 §2 & §11) */
+  --color-snow: #ffffff;
+  --color-polar: #f7f7f7;
+  --color-swan: #e5e5e5;
+  --color-line-strong: #8c8c8c;
+  --color-hare: #afafaf;
+  --color-wolf: #6b6b6b;
+  --color-eel: #3c3c3c;
+  --color-backdrop: rgba(31, 31, 31, 0.5);
+
+  /* Typography (docs/04 §3.1 & §11) */
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+
+  --text-display: 2rem;
+  --text-display--line-height: 2.5rem;
+  --text-display--font-weight: 900;
+
+  --text-h1: 1.75rem;
+  --text-h1--line-height: 2.25rem;
+  --text-h1--font-weight: 800;
+
+  --text-h2: 1.375rem;
+  --text-h2--line-height: 1.875rem;
+  --text-h2--font-weight: 800;
+
+  --text-h3: 1.125rem;
+  --text-h3--line-height: 1.625rem;
+  --text-h3--font-weight: 700;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-body--font-weight: 600;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-small--font-weight: 600;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--font-weight: 700;
+
+  /* Radii (docs/04 §3.3 & §11) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-input: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-dialog: 24px;
+  --radius-sheet: 28px;
+
+  /* Hard offset 3D depth shadows — zero blur (docs/04 §3.4, §4.2, §11) */
+  --shadow-depth-leaf: 0 4px 0 #58a700;
+  --shadow-depth-leaf-sm: 0 3px 0 #58a700;
+  --shadow-depth-sky: 0 4px 0 #1899d6;
+  --shadow-depth-sky-sm: 0 3px 0 #1899d6;
+  --shadow-depth-tomato: 0 4px 0 #ea2b2b;
+  --shadow-depth-tomato-sm: 0 3px 0 #ea2b2b;
+  --shadow-depth-sun: 0 4px 0 #e5b400;
+  --shadow-depth-sun-sm: 0 3px 0 #e5b400;
+  --shadow-depth-tangerine: 0 4px 0 #e58700;
+  --shadow-depth-tangerine-sm: 0 3px 0 #e58700;
+  --shadow-depth-grape: 0 4px 0 #a568cc;
+  --shadow-depth-grape-sm: 0 3px 0 #a568cc;
+  --shadow-depth-bubblegum: 0 4px 0 #d96db0;
+  --shadow-depth-bubblegum-sm: 0 3px 0 #d96db0;
+  --shadow-depth-teal: 0 4px 0 #00a87f;
+  --shadow-depth-teal-sm: 0 3px 0 #00a87f;
+  --shadow-depth-danger: 0 4px 0 #a81e1e;
+  --shadow-depth-danger-sm: 0 3px 0 #a81e1e;
+  --shadow-depth-secondary: 0 4px 0 #cfcfcf;
+  --shadow-depth-secondary-sm: 0 3px 0 #cfcfcf;
+
+  --shadow-chip-leaf: 0 2px 0 #58a700;
+  --shadow-chip-sky: 0 2px 0 #1899d6;
+  --shadow-chip-tomato: 0 2px 0 #ea2b2b;
+  --shadow-chip-sun: 0 2px 0 #e5b400;
+  --shadow-chip-tangerine: 0 2px 0 #e58700;
+  --shadow-chip-grape: 0 2px 0 #a568cc;
+  --shadow-chip-bubblegum: 0 2px 0 #d96db0;
+  --shadow-chip-teal: 0 2px 0 #00a87f;
+  --shadow-chip-swan: 0 2px 0 #e5e5e5;
+
+  --shadow-card: 0 4px 0 #e5e5e5;
+  --shadow-card-pressed: 0 2px 0 #e5e5e5;
+
+  /* Motion tokens (docs/04 §4.1 & §11) */
+  --ease-press: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-instant: 80ms;
+  --duration-fast: 140ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+
+  /* Responsive breakpoints (docs/04 §3.5 & §11) */
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-snow);
+    color: var(--color-eel);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: var(--text-body--font-weight);
+  }
+
+  /* docs/04 §2 & §10: 3 px sky-ink outline, 2 px offset on every focusable element */
+  :focus-visible {
+    outline: 3px solid var(--color-sky-ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

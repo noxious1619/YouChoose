@@ -1,0 +1,32 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+/build/
+next-env.d.ts
+
+# Env files (never commit secrets)
+.env
+.env*.local
+!.env.example
+
+# Testing & coverage
+/coverage/
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.cache/
+
+# Supabase local state
+/supabase/.temp/
+/supabase/.branches/
+
+# Debug & OS
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

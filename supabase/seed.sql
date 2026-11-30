@@ -1,0 +1,2 @@
+-- Development seed data (optional).
+-- System tags live in migration 0003_tags.sql (Phase 1), not here.

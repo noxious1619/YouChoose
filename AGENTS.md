@@ -28,8 +28,10 @@ The display name is one constant, `APP_NAME = "Mealwise"` in `src/lib/constants.
 | `docs/04-ui-ux-design-system.md` | Tokens, components, nav, wireframes, motion, microcopy | Writing any UI |
 | `docs/05-architecture-and-deployment.md` | Stack rationale, environments, security, deploy steps | Setup, config, deploy |
 | `docs/06-implementation-roadmap.md` | Phase order and verification checklists | Starting and finishing every phase |
+| `docs/07-stitch-design-catalog.md` | Canonical 37-screen Google Stitch visual registry (`#1–#37`), keep/archive blocklist, strip/fix overrides | Building UI in Phases 3–8 |
+| `docs/decisions-log.md` | Approved v1 scope refinements & conflict resolutions (`DEC-*`) | Resolving spec gaps or checking approved refinements |
 
-**Precedence when documents disagree:** `AGENTS.md` §7 (non-negotiables) > `docs/03` for behavior/algorithms/API > `docs/02` for schema > `docs/01` for product behavior and copy > `docs/04` for visuals > `docs/05` for architecture/security/deploy > `docs/06` for phase order and gates. If a conflict or gap cannot be resolved this way: **stop, choose the simplest option that satisfies §7, and append a dated entry to `docs/decisions-log.md`** (create it on first use). Never silently invent behavior.
+**Precedence when documents disagree:** `AGENTS.md` §7 (non-negotiables) > `docs/decisions-log.md` (approved refinements) > `docs/03` for behavior/algorithms/API > `docs/02` for schema > `docs/01` for product behavior and copy > `docs/04` for visuals (which overrides `docs/07` Stitch mockups on any conflict) > `docs/05` for architecture/security/deploy > `docs/06` for phase order and gates. If a new conflict or gap cannot be resolved this way: **stop, choose the simplest option that satisfies §7, and append a dated entry to `docs/decisions-log.md`**. Never silently invent behavior.
 
 ---
 
@@ -182,7 +184,7 @@ Do not build, stub, scaffold, or leave "TODO" UI for any of these:
 - Unit conversion (g↔kg, ml↔l, pcs↔g) or display conversion
 - Multiple photos per dish, photo galleries, video upload
 - Social features: public/shared recipes, followers, comments, ratings, plan sharing
-- Recipe import from URL, bulk import/export, data export
+- Recipe import from URL, bulk import/export, data export (exception: client-side single-plan `.txt` download per `DEC-001` in `docs/decisions-log.md`)
 - Grocery sub-range selection, store/aisle grouping, grocery sharing links
 - Notifications, push, email digests (other than Supabase auth emails)
 - Dark mode, i18n/localization (English UI only), offline mode/service worker, native apps
@@ -207,7 +209,7 @@ Defined in `.env.example` (committed, no real values) and validated at boot by `
 ## 10. Working agreement for the agent
 
 1. Start every task by naming the phase (from `docs/06`) and the acceptance IDs you are implementing.
-2. Read the relevant doc sections before writing code. Quote spec IDs in PR descriptions.
+2. Read the relevant doc sections (including `docs/07-stitch-design-catalog.md` for UI phases and `docs/decisions-log.md` for approved refinements) before writing code. Quote spec IDs in PR descriptions.
 3. Write the unit tests for domain functions **before** the implementation (use the test vectors in `docs/03`).
 4. After finishing a phase: run `pnpm check`, run the phase's verification checklist in `docs/06` item by item, and report each item as pass/fail with evidence. Do not start the next phase until all items pass.
 5. Steps marked **HUMAN** in `docs/06` need credentials or dashboard access. Stop and list exactly what the human must do; do not fake or skip them.
