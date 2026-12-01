@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
 import type { ReactNode } from "react";
+import { AppProviders } from "@/components/providers/AppProviders";
 import { APP_NAME } from "@/lib/constants";
 import "./globals.css";
 
@@ -19,7 +20,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" className={nunito.variable}>
-      <body className="bg-snow text-eel font-sans text-body antialiased">{children}</body>
+      <body className="bg-snow text-eel font-sans text-body antialiased">
+        <AppProviders>{children}</AppProviders>
+      </body>
     </html>
   );
 }

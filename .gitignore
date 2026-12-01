@@ -30,3 +30,6 @@ next-env.d.ts
 *.tsbuildinfo
 .DS_Store
 Thumbs.db
+
+# Raw Stitch / Figma reference exports (integrated logo lives in public/brand/ and src/app/)
+/media/
