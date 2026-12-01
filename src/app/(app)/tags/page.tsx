@@ -1,26 +1,28 @@
-import { Tags } from "lucide-react";
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/features/shell/PageHeader";
-import { Card } from "@/components/ui/Card";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { redirect } from "next/navigation";
+import { TagsView } from "@/components/features/tags/TagsView";
 import { APP_NAME } from "@/lib/constants";
+import { listTags } from "@/lib/services/tags.service";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: `Tags · ${APP_NAME}`,
 };
 
-export default function TagsPlaceholderPage() {
-  return (
-    <div>
-      <PageHeader title="Tags" />
-      <Card>
-        <EmptyState
-          hue="sun"
-          icon={<Tags aria-hidden="true" className="size-10" strokeWidth={2.25} />}
-          title="Tags manager coming next"
-          body="Built-in and custom tag management arrives in Phase 4."
-        />
-      </Card>
-    </div>
-  );
+export default async function TagsPage() {
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    redirect("/login");
+  }
+
+  const initialTags = await listTags(supabase, user.id);
+
+  return <TagsView initialTags={initialTags} />;
 }

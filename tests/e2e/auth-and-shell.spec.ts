@@ -77,7 +77,7 @@ test.describe("Phase 3 Auth, Gatekeeper, 404, Logo & Responsive Shell", () => {
   test("completes full signup -> / -> /dishes -> /settings update -> responsive shell -> DELETE account flow", async ({
     page,
   }) => {
-    const uniqueEmail = `e2e-phase3-${Date.now()}@example.com`;
+    const uniqueEmail = `e2e-phase3-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.com`;
     const password = "KitchenPassword123";
 
     await page.setViewportSize({ width: 1280, height: 800 });

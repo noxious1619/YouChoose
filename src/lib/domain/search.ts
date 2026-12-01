@@ -23,6 +23,9 @@ export interface FilterDishesOptions {
 }
 
 function hasWordStart(normalizedText: string, token: string): boolean {
+  if (!token.includes(" ")) {
+    return normalizedText.startsWith(token) || normalizedText.includes(` ${token}`);
+  }
   const words = normalizedText.split(" ");
   for (const word of words) {
     if (word.startsWith(token)) return true;
@@ -45,21 +48,21 @@ export function prepareDishIndex(dishes: readonly DishIndexItem[]): PreparedDish
  * Scores a normalized query token against a normalized dish name (docs/03 §4.3).
  */
 export function nameScore(nameNorm: string, token: string): number {
+  if (!nameNorm.includes(token)) return 0;
   if (nameNorm === token) return 100;
   if (nameNorm.startsWith(token)) return 80;
   if (hasWordStart(nameNorm, token)) return 70;
-  if (nameNorm.includes(token)) return 50;
-  return 0;
+  return 50;
 }
 
 /**
  * Scores a normalized query token against a normalized ingredient name (docs/03 §4.3).
  */
 export function ingredientScore(ingNorm: string, token: string): number {
+  if (!ingNorm.includes(token)) return 0;
   if (ingNorm === token) return 40;
   if (hasWordStart(ingNorm, token)) return 30;
-  if (ingNorm.includes(token)) return 20;
-  return 0;
+  return 20;
 }
 
 function compareByNameAndId(a: PreparedDishIndexEntry, b: PreparedDishIndexEntry): number {
