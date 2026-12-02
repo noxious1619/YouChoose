@@ -35,7 +35,7 @@ export function DateStrip({ days, selectedDayIndex, onSelectDay }: DateStripProp
     <div
       role="tablist"
       aria-label="Plan days"
-      className="flex max-w-full items-center gap-2 overflow-x-auto pb-1.5"
+      className="flex w-full min-w-0 max-w-full items-center gap-2 overflow-x-auto pb-1.5"
     >
       {days.map((day) => {
         const selected = day.dayIndex === selectedDayIndex;

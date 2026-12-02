@@ -119,8 +119,8 @@ export function DishDetailView({ dishId, initialDish }: { dishId: string; initia
         </Banner>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start">
-        <div className="space-y-4">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start">
+        <div className="min-w-0 space-y-4">
           <Card padding="none" className="overflow-hidden">
             <DishImage
               dishId={dish.id}
@@ -142,7 +142,7 @@ export function DishDetailView({ dishId, initialDish }: { dishId: string; initia
           ) : null}
         </div>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Card>
             <div className="flex flex-col gap-3 border-b-2 border-polar pb-4 sm:flex-row sm:items-start sm:justify-between">
               <div>

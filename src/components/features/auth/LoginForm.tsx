@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { toast } from "@/components/ui/Toaster";
+import { APP_NAME } from "@/lib/constants";
 import { getPublicEnv } from "@/lib/env";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { loginSchema, sanitizeNextPath } from "@/lib/validation/auth";
@@ -98,6 +99,7 @@ export function LoginForm({ nextPath, initialCallbackError = false }: LoginFormP
     <Card padding="lg" className="w-full max-w-[420px]">
       <div className="mb-6 flex flex-col items-center text-center">
         <BrandLogo variant="lockup" layout="stacked" size="lg" />
+        <h1 className="sr-only">Log in to {APP_NAME}</h1>
         <p className="mt-2 text-body text-wolf">Plan meals. Shop once.</p>
       </div>
 

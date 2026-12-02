@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/features/shell/PageHeader";
 import { DeleteTemplateDialog } from "@/components/features/templates/DeleteTemplateDialog";
 import { formatTemplateSlotSummary } from "@/components/features/templates/template-summary";
 import { Banner } from "@/components/ui/Banner";
-import { Button } from "@/components/ui/Button";
+import { Button, getButtonClassNames } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { IconButton } from "@/components/ui/IconButton";
@@ -116,15 +116,12 @@ export function TemplatesView({ initialTemplates }: { initialTemplates: Template
               New template
             </Button>
           ) : (
-            <Link href="/templates/new">
-              <Button
-                type="button"
-                variant="primary"
-                size="md"
-                leftIcon={<Plus aria-hidden="true" className="size-5" strokeWidth={2.5} />}
-              >
-                New template
-              </Button>
+            <Link
+              href="/templates/new"
+              className={getButtonClassNames({ variant: "primary", size: "md" })}
+            >
+              <Plus aria-hidden="true" className="size-5" strokeWidth={2.5} />
+              <span>New template</span>
             </Link>
           )
         }
@@ -145,16 +142,16 @@ export function TemplatesView({ initialTemplates }: { initialTemplates: Template
             title="Create a daily template"
             body="Say how many meals you eat each day and which tag each one uses."
             action={
-              <Link href="/templates/new" className="w-full">
-                <Button
-                  type="button"
-                  variant="primary"
-                  size="lg"
-                  fullWidth
-                  leftIcon={<Plus aria-hidden="true" className="size-5" strokeWidth={2.5} />}
-                >
-                  New template
-                </Button>
+              <Link
+                href="/templates/new"
+                className={getButtonClassNames({
+                  variant: "primary",
+                  size: "lg",
+                  fullWidth: true,
+                })}
+              >
+                <Plus aria-hidden="true" className="size-5" strokeWidth={2.5} />
+                <span>New template</span>
               </Link>
             }
           />
@@ -234,15 +231,12 @@ export function TemplatesView({ initialTemplates }: { initialTemplates: Template
                       Make default
                     </Button>
                   ) : null}
-                  <Link href={`/templates/${template.id}`}>
-                    <Button
-                      type="button"
-                      variant="secondary"
-                      size="sm"
-                      leftIcon={<Pencil aria-hidden="true" className="size-4" strokeWidth={2.25} />}
-                    >
-                      Edit template
-                    </Button>
+                  <Link
+                    href={`/templates/${template.id}`}
+                    className={getButtonClassNames({ variant: "secondary", size: "sm" })}
+                  >
+                    <Pencil aria-hidden="true" className="size-4" strokeWidth={2.25} />
+                    <span>Edit template</span>
                   </Link>
                 </div>
               </Card>

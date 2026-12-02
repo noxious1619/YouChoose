@@ -17,6 +17,7 @@ export interface ComboboxProps {
   placeholder?: string;
   label?: string;
   error?: string;
+  ariaDescribedBy?: string;
   disabled?: boolean;
   onKeyDownEnterEmpty?: () => void;
   renderPrefixMatch?: (label: string, query: string) => ReactNode;
@@ -50,6 +51,7 @@ export function Combobox({
   placeholder,
   label,
   error,
+  ariaDescribedBy,
   disabled,
   onKeyDownEnterEmpty,
   renderPrefixMatch = defaultRenderMatch,
@@ -140,6 +142,7 @@ export function Combobox({
           isExpanded && clampedActive >= 0 ? `${listboxId}-opt-${clampedActive}` : undefined
         }
         aria-invalid={error ? true : undefined}
+        aria-describedby={ariaDescribedBy}
         value={value}
         disabled={disabled}
         placeholder={placeholder}

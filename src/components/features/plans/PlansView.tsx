@@ -69,15 +69,16 @@ export function PlansView({
         countBadge={plans.length}
         actions={
           plans.length > 0 ? (
-            <Button
-              variant="primary"
-              leftIcon={<Plus aria-hidden="true" className="size-4" strokeWidth={2.5} />}
-              disabled={atLimit}
-              onClick={() => router.push("/plans/new")}
-              className="hidden md:inline-flex"
-            >
-              New plan
-            </Button>
+            <div className="hidden md:block">
+              <Button
+                variant="primary"
+                leftIcon={<Plus aria-hidden="true" className="size-4" strokeWidth={2.5} />}
+                disabled={atLimit}
+                onClick={() => router.push("/plans/new")}
+              >
+                New plan
+              </Button>
+            </div>
           ) : undefined
         }
       />

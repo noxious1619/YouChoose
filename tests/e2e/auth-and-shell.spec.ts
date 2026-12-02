@@ -37,6 +37,9 @@ test.describe("Phase 3 Auth, Gatekeeper, 404, Logo & Responsive Shell", () => {
       for (const route of ["/login", "/signup", "/forgot-password", "/missing-route-404"]) {
         await page.goto(route);
 
+        await expect(page.locator("main")).toHaveCount(1);
+        await expect(page.locator("h1")).toHaveCount(1);
+
         const bodyText = await page.locator("body").innerText();
         expect(bodyText.toLowerCase()).not.toContain("mealwise");
 
@@ -48,9 +51,9 @@ test.describe("Phase 3 Auth, Gatekeeper, 404, Logo & Responsive Shell", () => {
         );
         expect(loaded).toBe(true);
 
-        // Verify primary Leaf button (#58CC02) uses dark forest ink #0F2E00 (rgb(15, 46, 0)), never white
+        // Verify primary Leaf button/link (#58CC02) uses dark forest ink #0F2E00 (rgb(15, 46, 0)), never white
         const primaryColors = await page.evaluate(() => {
-          const btn = Array.from(document.querySelectorAll("button")).find((el) => {
+          const btn = Array.from(document.querySelectorAll("button, a")).find((el) => {
             const bg = getComputedStyle(el).backgroundColor;
             return bg === "rgb(88, 204, 2)";
           });
@@ -72,9 +75,15 @@ test.describe("Phase 3 Auth, Gatekeeper, 404, Logo & Responsive Shell", () => {
         expect(hasOverflow).toBe(false);
       }
     }
+
+    // Verify /forgot-password anti-enumeration confirmation message
+    await page.goto("/forgot-password");
+    await page.getByLabel("Email address").fill("nobody@example.com");
+    await page.getByRole("button", { name: "Send reset link" }).click();
+    await expect(page.getByText("If an account exists, we've sent a link.")).toBeVisible();
   });
 
-  test("completes full signup -> / -> /dishes -> /settings update -> responsive shell -> DELETE account flow", async ({
+  test("completes full signup -> / -> /dishes -> sign out -> login -> /settings -> DELETE account + login reject", async ({
     page,
   }) => {
     const uniqueEmail = `e2e-phase3-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.com`;
@@ -139,7 +148,17 @@ test.describe("Phase 3 Auth, Gatekeeper, 404, Logo & Responsive Shell", () => {
     await expect(page.getByRole("dialog").getByRole("link", { name: /Groceries/i })).toHaveCount(0);
     await page.keyboard.press("Escape");
 
-    // Delete account cleanly requiring typed DELETE
+    // Sign out from Settings -> verify /login -> sign back in via /login
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.getByRole("button", { name: "Sign out" }).click();
+    await expect(page).toHaveURL(/\/login/, { timeout: 15_000 });
+    await page.getByLabel(/^Email$/i).fill(uniqueEmail);
+    await page.getByLabel(/^Password$/i).fill(password);
+    await page.getByRole("button", { name: "Log in" }).click();
+    await expect(page).toHaveURL(/\/dishes/, { timeout: 15_000 });
+
+    // Delete account cleanly requiring typed DELETE and verify deleted user cannot log back in
+    await page.goto("/settings");
     await page.getByRole("button", { name: "Delete account" }).click();
     const deleteConfirmBtn = page.getByRole("button", { name: "Delete my account" });
     await expect(deleteConfirmBtn).toBeDisabled();
@@ -148,5 +167,11 @@ test.describe("Phase 3 Auth, Gatekeeper, 404, Logo & Responsive Shell", () => {
     await deleteConfirmBtn.click();
 
     await expect(page).toHaveURL(/\/login/, { timeout: 15_000 });
+    await page.getByLabel(/^Email$/i).fill(uniqueEmail);
+    await page.getByLabel(/^Password$/i).fill(password);
+    await page.getByRole("button", { name: "Log in" }).click();
+    await expect(page.getByText("Email or password is incorrect.")).toBeVisible({
+      timeout: 10_000,
+    });
   });
 });

@@ -2,6 +2,7 @@
 
 import * as RadixMenu from "@radix-ui/react-dropdown-menu";
 import type { ReactNode } from "react";
+import { recordActiveMenuTrigger, setActiveMenuTrigger } from "@/components/ui/menu-focus";
 import { cn } from "@/lib/utils/cn";
 
 export interface MenuProps {
@@ -13,7 +14,17 @@ export interface MenuProps {
 export function Menu({ trigger, children, align = "end" }: MenuProps) {
   return (
     <RadixMenu.Root>
-      <RadixMenu.Trigger asChild>{trigger}</RadixMenu.Trigger>
+      <RadixMenu.Trigger
+        asChild
+        onPointerDown={(event) => {
+          setActiveMenuTrigger(event.currentTarget);
+        }}
+        onKeyDown={(event) => {
+          setActiveMenuTrigger(event.currentTarget);
+        }}
+      >
+        {trigger}
+      </RadixMenu.Trigger>
       <RadixMenu.Portal>
         <RadixMenu.Content
           align={align}
@@ -45,7 +56,10 @@ export function MenuItem({
   return (
     <RadixMenu.Item
       disabled={disabled}
-      onSelect={onSelect}
+      onSelect={() => {
+        recordActiveMenuTrigger();
+        onSelect();
+      }}
       className={cn(
         "flex min-h-11 cursor-pointer select-none items-center gap-2.5 rounded-md px-3 py-2 text-body font-bold outline-none transition-colors duration-instant data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
         destructive ? "text-tomato-ink focus:bg-tomato-tint" : "text-eel focus:bg-polar",

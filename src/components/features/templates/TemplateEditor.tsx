@@ -191,7 +191,7 @@ export function TemplateEditor({
   const summaryLine = formatTemplateSlotSummary(slots.map((slot) => slot.tag));
 
   return (
-    <div className="mx-auto max-w-[1000px] pb-24 md:pb-6">
+    <div className="mx-auto max-w-[1000px] pb-28 md:pb-6">
       {/* Header matching PageHeader + Discard guard */}
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -229,9 +229,9 @@ export function TemplateEditor({
         </Banner>
       ) : null}
 
-      <div className="grid gap-6 md:grid-cols-[1.25fr_1fr] md:items-start">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.25fr_1fr] md:items-start">
         {/* Left column: Name, ordered slots, default switch, desktop action buttons */}
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           <Card padding="lg" className="space-y-4">
             <Input
               label="Template name"
@@ -272,18 +272,18 @@ export function TemplateEditor({
                 {slots.map((slot, index) => (
                   <li
                     key={slot.uid}
-                    className="flex items-center justify-between gap-2 rounded-xl border-2 border-swan bg-polar p-2.5 sm:px-3.5"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-swan bg-polar p-2.5 sm:flex-nowrap sm:px-3.5"
                   >
-                    <div className="flex min-w-0 items-center gap-2.5">
+                    <div className="flex min-w-0 flex-1 items-center gap-2">
                       <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border-2 border-swan bg-snow text-caption tabular-nums text-eel">
                         {index + 1}
                       </span>
-                      <TagChip color={slot.tag.color} leadingDot>
+                      <TagChip color={slot.tag.color} leadingDot className="min-w-0">
                         {slot.tag.name}
                       </TagChip>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-1.5">
+                    <div className="ml-auto flex shrink-0 items-center gap-1.5">
                       <IconButton
                         label={`Move ${slot.tag.name} slot ${index + 1} up`}
                         variant="secondary"

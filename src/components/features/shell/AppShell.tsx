@@ -237,7 +237,7 @@ export function AppShell({ initialUser, children }: AppShellProps) {
       {/* Main content region */}
       <main
         id="main-content"
-        className="w-full flex-1 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pl-[88px] md:pb-8 lg:pl-[248px]"
+        className="min-w-0 w-full flex-1 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pl-[88px] md:pb-8 lg:pl-[248px]"
       >
         <div className="mx-auto w-full max-w-[1100px] px-4 py-5 sm:px-6 md:px-6 md:py-6 lg:px-8 lg:py-8">
           {children}

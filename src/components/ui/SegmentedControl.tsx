@@ -80,7 +80,7 @@ export function SegmentedControl<T extends string>({
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={cn(
               "inline-flex select-none items-center justify-center rounded-md px-2.5 font-extrabold transition-[transform,background-color,box-shadow,color] duration-fast ease-bounce focus-visible:outline-3 focus-visible:outline-sky-ink focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-hare",
-              size === "sm" ? "h-10 min-w-11 text-small" : "h-12 min-w-14 text-button",
+              size === "sm" ? "min-h-11 min-w-11 text-small" : "h-12 min-w-14 text-button",
               selected
                 ? "mb-[3px] border-2 border-leaf-depth bg-leaf-face text-leaf-on shadow-depth-leaf-sm"
                 : "mb-[3px] border-2 border-transparent bg-transparent text-eel hover:bg-snow/70",

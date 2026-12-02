@@ -10,11 +10,12 @@ import type { z } from "zod";
 import { GoogleAuthButton } from "@/components/features/auth/GoogleAuthButton";
 import { Banner } from "@/components/ui/Banner";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { Button } from "@/components/ui/Button";
+import { Button, getButtonClassNames } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Input } from "@/components/ui/Input";
 import { toast } from "@/components/ui/Toaster";
+import { APP_NAME } from "@/lib/constants";
 import { getPublicEnv } from "@/lib/env";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { sanitizeNextPath, signupSchema } from "@/lib/validation/auth";
@@ -102,6 +103,7 @@ export function SignupForm({ nextPath = "/" }: { nextPath?: string }) {
   if (pendingConfirmationEmail) {
     return (
       <Card padding="lg" className="w-full max-w-[420px]">
+        <h1 className="sr-only">Check your inbox</h1>
         <EmptyState
           hue="leaf"
           icon={<Mail aria-hidden="true" className="size-10" strokeWidth={2.25} />}
@@ -109,10 +111,11 @@ export function SignupForm({ nextPath = "/" }: { nextPath?: string }) {
           body={`We sent a confirmation link to ${pendingConfirmationEmail}. Open it to finish setting up your account.`}
           className="py-4"
           action={
-            <Link href="/login" className="w-full">
-              <Button variant="primary" size="lg" fullWidth>
-                Back to log in
-              </Button>
+            <Link
+              href="/login"
+              className={getButtonClassNames({ variant: "primary", size: "lg", fullWidth: true })}
+            >
+              Back to log in
             </Link>
           }
           secondaryAction={
@@ -138,6 +141,7 @@ export function SignupForm({ nextPath = "/" }: { nextPath?: string }) {
     <Card padding="lg" className="w-full max-w-[420px]">
       <div className="mb-6 flex flex-col items-center text-center">
         <BrandLogo variant="lockup" layout="stacked" size="lg" />
+        <h1 className="sr-only">Create your {APP_NAME} account</h1>
         <p className="mt-2 text-body text-wolf">Plan meals. Shop once.</p>
       </div>
 

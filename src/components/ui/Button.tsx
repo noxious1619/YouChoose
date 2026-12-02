@@ -59,7 +59,7 @@ const DISABLED_3D_CLASSES: Record<ButtonSize, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-10 px-4 text-button",
+  sm: "min-h-11 px-4 py-2 text-button",
   md: "h-12 px-5 text-button",
   lg: "h-14 px-7 text-button-lg",
 };
@@ -105,7 +105,7 @@ export function getButtonClassNames({
         variant === "danger" && "shadow-depth-danger",
         "cursor-wait hover:brightness-100 active:translate-y-0",
       ),
-    size === "sm" && "min-h-10",
+    size === "sm" && "min-h-11",
     className,
   );
 }

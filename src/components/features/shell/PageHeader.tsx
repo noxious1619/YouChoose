@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { IconButton } from "@/components/ui/IconButton";
+import { getIconButtonClassNames } from "@/components/ui/IconButton";
 import { cn } from "@/lib/utils/cn";
 
 export interface PageHeaderProps {
@@ -31,10 +31,17 @@ export function PageHeader({
     <header className={cn("mb-6 flex flex-wrap items-center justify-between gap-3", className)}>
       <div className="flex min-w-0 flex-1 items-center gap-3">
         {backHref ? (
-          <Link href={backHref} aria-label={backLabel} className="shrink-0">
-            <IconButton label={backLabel} variant="secondary" shape="circle">
-              <ArrowLeft aria-hidden="true" className="size-5" strokeWidth={2.25} />
-            </IconButton>
+          <Link
+            href={backHref}
+            aria-label={backLabel}
+            title={backLabel}
+            className={getIconButtonClassNames({
+              variant: "secondary",
+              shape: "circle",
+              className: "shrink-0",
+            })}
+          >
+            <ArrowLeft aria-hidden="true" className="size-5" strokeWidth={2.25} />
           </Link>
         ) : null}
 

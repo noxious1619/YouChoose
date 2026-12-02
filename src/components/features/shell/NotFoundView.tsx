@@ -4,7 +4,7 @@ import { ArrowLeft, SearchX } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { Button } from "@/components/ui/Button";
+import { getButtonClassNames } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { IconButton } from "@/components/ui/IconButton";
 
@@ -50,19 +50,22 @@ export function NotFoundView({
           badge="404"
           icon={<SearchX aria-hidden="true" className="size-10" strokeWidth={2.25} />}
           title={title}
+          titleAs="h1"
           body={body}
           action={
-            <Link href="/dishes" className="w-full">
-              <Button variant="primary" size="lg" fullWidth>
-                Back to Dishes
-              </Button>
+            <Link
+              href="/dishes"
+              className={getButtonClassNames({ variant: "primary", size: "lg", fullWidth: true })}
+            >
+              Back to Dishes
             </Link>
           }
           secondaryAction={
-            <Link href="/plans" className="w-full">
-              <Button variant="secondary" size="lg" fullWidth>
-                Go to Plans
-              </Button>
+            <Link
+              href="/plans"
+              className={getButtonClassNames({ variant: "secondary", size: "lg", fullWidth: true })}
+            >
+              Go to Plans
             </Link>
           }
         />

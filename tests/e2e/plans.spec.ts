@@ -112,14 +112,27 @@ test.describe("Phase 6 Meal Plans & Schedule Editing E2E", () => {
     await page.getByRole("button", { name: "Done" }).click();
     await expect(page.getByRole("button", { name: "Add meal" })).toHaveCount(0);
 
-    // 6. Header menu -> Rename, Change start date, Download .txt (DEC-001)
-    await page.getByRole("button", { name: "Plan options" }).click();
+    // 6. Header menu -> Esc focus return, Reshuffle, Rename, Download .txt (DEC-001)
+    const planOptionsBtn = page.getByRole("button", { name: "Plan options" });
+    await planOptionsBtn.click();
+    await page.getByRole("menuitem", { name: "Reshuffle dishes…" }).click();
+    await expect(page.getByRole("heading", { name: "Reshuffle dishes" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(planOptionsBtn).toBeFocused();
+
+    await planOptionsBtn.click();
+    await page.getByRole("menuitem", { name: "Reshuffle dishes…" }).click();
+    await page.getByRole("radio", { name: /Replace all dishes/i }).click();
+    await page.getByRole("button", { name: "Reshuffle", exact: true }).click();
+    await expect(page.getByText("Dishes reshuffled")).toBeVisible();
+
+    await planOptionsBtn.click();
     await page.getByRole("menuitem", { name: "Rename" }).click();
     await page.getByRole("dialog").getByLabel("Plan name").fill("Renamed Week Plan");
     await page.getByRole("dialog").getByRole("button", { name: "Save name" }).click();
     await expect(page.getByRole("heading", { name: "Renamed Week Plan" })).toBeVisible();
 
-    await page.getByRole("button", { name: "Plan options" }).click();
+    await planOptionsBtn.click();
     const downloadPromise = page.waitForEvent("download");
     await page.getByRole("menuitem", { name: /Download plan/i }).click();
     const download = await downloadPromise;

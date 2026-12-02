@@ -14,6 +14,7 @@ export function ErrorBoundaryView({ reset }: { reset: () => void }) {
         hue="tomato"
         icon={<WifiOff aria-hidden="true" className="size-10" strokeWidth={2.25} />}
         title="Couldn't load this"
+        titleAs="h1"
         body="Check your connection and try again."
         action={
           <Button variant="primary" size="lg" fullWidth onClick={reset}>

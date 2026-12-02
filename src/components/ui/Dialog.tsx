@@ -2,8 +2,9 @@
 
 import * as RadixDialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { IconButton } from "@/components/ui/IconButton";
+import { consumeRecentMenuTrigger } from "@/components/ui/menu-focus";
 import { cn } from "@/lib/utils/cn";
 
 export interface DialogProps {
@@ -32,11 +33,27 @@ export function Dialog({
   showCloseButton = true,
   className,
 }: DialogProps) {
+  const restoreTargetRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      restoreTargetRef.current = consumeRecentMenuTrigger();
+    }
+  }, [open]);
+
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
       <RadixDialog.Portal>
         <RadixDialog.Overlay className="fixed inset-0 z-40 bg-backdrop transition-opacity duration-fast" />
         <RadixDialog.Content
+          onCloseAutoFocus={(event) => {
+            const target = restoreTargetRef.current;
+            restoreTargetRef.current = null;
+            if (target && target.isConnected) {
+              event.preventDefault();
+              target.focus();
+            }
+          }}
           className={cn(
             "fixed top-1/2 left-1/2 z-40 max-h-[90dvh] w-[calc(100%-2rem)] max-w-[480px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-dialog border-2 border-swan bg-snow p-6 shadow-card focus:outline-none",
             className,

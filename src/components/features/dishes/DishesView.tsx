@@ -228,15 +228,16 @@ export function DishesView({
         countBadge={dishes.length}
         actions={
           dishes.length > 0 ? (
-            <Button
-              variant="primary"
-              leftIcon={<Plus aria-hidden="true" className="size-4" strokeWidth={2.5} />}
-              disabled={atLimit}
-              onClick={() => router.push("/dishes/new")}
-              className="hidden md:inline-flex"
-            >
-              Add dish
-            </Button>
+            <div className="hidden md:block">
+              <Button
+                variant="primary"
+                leftIcon={<Plus aria-hidden="true" className="size-4" strokeWidth={2.5} />}
+                disabled={atLimit}
+                onClick={() => router.push("/dishes/new")}
+              >
+                Add dish
+              </Button>
+            </div>
           ) : undefined
         }
       />

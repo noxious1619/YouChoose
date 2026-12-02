@@ -1,14 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-// Genuine 1x1 transparent PNG for in-browser Canvas processing & Supabase Storage upload
-const TINY_PNG_BUFFER = Buffer.from([
-  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
-  0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4,
-  0x89, 0x00, 0x00, 0x00, 0x0a, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9c, 0x63, 0x00, 0x01, 0x00, 0x00,
-  0x05, 0x00, 0x01, 0x0d, 0x0a, 0x2d, 0xb4, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae,
-  0x42, 0x60, 0x82,
-]);
-
 test.describe("Phase 5 Dishes Dictionary, Search & Photo Uploads E2E", () => {
   test("creates dish with photo, pinch unit, inline tag & YouTube; searches offline; scales servings; edits & deletes across 360/768/1280px", async ({
     page,
@@ -69,11 +60,35 @@ test.describe("Phase 5 Dishes Dictionary, Search & Photo Uploads E2E", () => {
       page.getByText("Add a tag so this dish can be picked for meal plans."),
     ).toHaveCount(0);
 
-    // Attach PNG photo via hidden file input
+    // Reject > 15 MB photo before upload, then downscale a 1600x900 photo <= 1200 px
+    const oversizedPayload = Buffer.alloc(15 * 1024 * 1024 + 1024);
     await page.locator('input[type="file"]').setInputFiles({
-      name: "palak.png",
-      mimeType: "image/png",
-      buffer: TINY_PNG_BUFFER,
+      name: "huge.jpg",
+      mimeType: "image/jpeg",
+      buffer: oversizedPayload,
+    });
+    await expect(
+      page.getByText("That photo is too large. Choose an image under 15 MB."),
+    ).toBeVisible();
+
+    await page.evaluate(async () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1600;
+      canvas.height = 900;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.fillStyle = "#58cc02";
+        ctx.fillRect(0, 0, 1600, 900);
+      }
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (!blob) throw new Error("Failed generating canvas PNG");
+      const file = new File([blob], "palak-large.png", { type: "image/png" });
+      const input = document.querySelector<HTMLInputElement>('input[type="file"]');
+      if (!input) throw new Error("Missing file input");
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      input.files = dt.files;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
     });
     await expect(page.getByRole("button", { name: "Replace photo" })).toBeVisible();
 
@@ -113,11 +128,12 @@ test.describe("Phase 5 Dishes Dictionary, Search & Photo Uploads E2E", () => {
     await expect(page).toHaveURL(/\/dishes\/[0-9a-f-]+$/, { timeout: 15_000 });
     await expect(page.getByRole("heading", { name: "Palak Paneer" })).toBeVisible();
 
-    // 4. Verify S6 Dish Detail: photo loaded, PeopleToggle scaling, pinch invariant, plain-text instructions & YouTube facade
+    // 4. Verify S6 Dish Detail: photo loaded (<= 1200 px downscaled), PeopleToggle scaling, pinch invariant, plain-text instructions & YouTube facade
     const detailPhoto = page.locator("img[alt='Palak Paneer']");
     await expect(detailPhoto).toBeVisible();
     const photoWidth = await detailPhoto.evaluate((img: HTMLImageElement) => img.naturalWidth);
     expect(photoWidth).toBeGreaterThan(0);
+    expect(photoWidth).toBeLessThanOrEqual(1200);
 
     await page.getByRole("radio", { name: "3", exact: true }).click();
     await expect(page.getByText("For 3 people")).toBeVisible();

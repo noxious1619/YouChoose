@@ -7,6 +7,7 @@ export interface EmptyStateProps {
   icon: ReactNode;
   hue?: TagColor;
   title: string;
+  titleAs?: "h1" | "h2";
   body: string;
   action?: ReactNode;
   secondaryAction?: ReactNode;
@@ -22,6 +23,7 @@ export function EmptyState({
   icon,
   hue = "leaf",
   title,
+  titleAs = "h2",
   body,
   action,
   secondaryAction,
@@ -29,6 +31,7 @@ export function EmptyState({
   className,
 }: EmptyStateProps) {
   const hueStyle = HUE_STYLES[hue];
+  const Heading = titleAs;
 
   return (
     <div
@@ -56,9 +59,11 @@ export function EmptyState({
         </span>
       ) : null}
 
-      <h2 className={cn("text-h2 font-extrabold text-eel text-balance", badge ? "mt-3" : "mt-5")}>
+      <Heading
+        className={cn("text-h2 font-extrabold text-eel text-balance", badge ? "mt-3" : "mt-5")}
+      >
         {title}
-      </h2>
+      </Heading>
       <p className="mt-2 max-w-sm text-body text-wolf">{body}</p>
 
       {action || secondaryAction ? (

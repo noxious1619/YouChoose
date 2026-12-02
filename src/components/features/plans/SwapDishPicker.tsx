@@ -95,7 +95,7 @@ function SwapDishPickerBody({
       />
 
       {slot.tag ? (
-        <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
+        <div className="flex w-full min-w-0 items-center gap-2 overflow-x-auto pb-0.5">
           {tags.map((tag) => {
             const isSelected = activeTagFilterIds.includes(tag.id);
             return (

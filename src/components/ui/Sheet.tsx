@@ -2,8 +2,9 @@
 
 import * as RadixDialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { IconButton } from "@/components/ui/IconButton";
+import { consumeRecentMenuTrigger } from "@/components/ui/menu-focus";
 import { cn } from "@/lib/utils/cn";
 
 export interface SheetProps {
@@ -29,12 +30,28 @@ export function Sheet({
   footer,
   className,
 }: SheetProps) {
+  const restoreTargetRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      restoreTargetRef.current = consumeRecentMenuTrigger();
+    }
+  }, [open]);
+
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
       <RadixDialog.Portal>
         <RadixDialog.Overlay className="fixed inset-0 z-40 bg-backdrop transition-opacity duration-fast" />
         <RadixDialog.Content
           aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            const target = restoreTargetRef.current;
+            restoreTargetRef.current = null;
+            if (target && target.isConnected) {
+              event.preventDefault();
+              target.focus();
+            }
+          }}
           className={cn(
             "fixed inset-x-0 bottom-0 z-40 flex max-h-[90dvh] flex-col rounded-t-sheet border-t-2 border-x-2 border-swan bg-snow shadow-card focus:outline-none md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:w-[calc(100%-2rem)] md:max-w-[480px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-dialog md:border-2",
             className,

@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertCircle, Trash2 } from "lucide-react";
-import { useMemo, type Ref } from "react";
+import { useId, useMemo, type Ref } from "react";
 import { Combobox, type ComboboxOption } from "@/components/ui/Combobox";
 import { IconButton } from "@/components/ui/IconButton";
 import { Input } from "@/components/ui/Input";
@@ -56,6 +56,7 @@ export function IngredientRow({
   onRemove,
   onEnterAppend,
 }: IngredientRowProps) {
+  const nameErrorId = useId();
   const matchedSuggestions = useMemo(
     () => suggestIngredients(allSuggestions, row.name, 8),
     [allSuggestions, row.name],
@@ -94,10 +95,12 @@ export function IngredientRow({
               onKeyDownEnterEmpty={onEnterAppend}
               placeholder={`Ingredient ${index + 1} (e.g. Paneer)`}
               error={nameError}
+              ariaDescribedBy={nameError ? nameErrorId : undefined}
               disabled={disabled}
             />
             {nameError ? (
               <p
+                id={nameErrorId}
                 role="alert"
                 className="flex items-start gap-1.5 text-small font-semibold text-tomato-ink"
               >

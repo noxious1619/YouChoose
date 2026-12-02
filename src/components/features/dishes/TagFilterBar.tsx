@@ -51,7 +51,7 @@ export function TagFilterBar({
         <div
           role="group"
           aria-label="Filter dishes by tag"
-          className="flex max-w-full flex-1 items-center gap-2 overflow-x-auto pb-0.5 md:flex-wrap md:overflow-visible"
+          className="flex w-full min-w-0 flex-1 items-center gap-2 overflow-x-auto pb-0.5 md:flex-wrap md:overflow-visible"
         >
           {tags.map((tag) => (
             <FilterChip
