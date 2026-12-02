@@ -192,3 +192,17 @@
     }
   }
 }
+
+/* docs/04 §8: Changed grocery rows flash leaf-tint background once (400 ms) */
+@keyframes grocery-qty-flash {
+  0% {
+    background-color: var(--color-leaf-tint);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-grocery-flash {
+  animation: grocery-qty-flash 400ms ease-out;
+}

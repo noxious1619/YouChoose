@@ -262,17 +262,16 @@ Pressable card: name (`h3`), timeframe pill (sun/sky/grape tint for day/week/mon
 |---|---|---|---|
 | Dishes | `UtensilsCrossed` | `/dishes` | yes |
 | Plans | `CalendarDays` | `/plans` | yes |
-| Groceries | `ShoppingBasket` | `/groceries` | yes |
 | Templates | `LayoutTemplate` | `/templates` | via More |
 | Tags | `Tags` | `/tags` | via More |
 | Settings | `Settings` | `/settings` | via More |
 
-Active state: path prefix match (`/plans/…` highlights Plans; `/plans/[id]/groceries` highlights Groceries? **No** — it stays on Plans; the top-level Groceries item is only a shortcut).
+Active state: path prefix match (`/plans/…`, including `/plans/[id]/groceries`, highlights Plans).
 
 ### 6.2 Behavior by width
 | Width | Navigation | Content |
 |---|---|---|
-| < 768 | **Bottom nav** (64 px + safe-area): Dishes · Plans · Groceries · More. Active = leaf-tint pill behind icon, label `leaf-ink`; inactive `wolf`. More opens a bottom sheet: Templates · Tags · Settings · Sign out. Floating action button (56 px leaf `icon`, 3D) on Dishes and Plans lists, bottom-right, 16 px above the nav. | Single column, sticky top bar, forms with a sticky bottom action bar (primary + secondary) above the nav/safe-area. |
+| < 768 | **Bottom nav** (64 px + safe-area): Dishes · Plans · More. Active = leaf-tint pill behind icon, label `leaf-ink`; inactive `wolf`. More opens a bottom sheet: Templates · Tags · Settings · Sign out. Floating action button (56 px leaf `icon`, 3D) on Dishes and Plans lists, bottom-right, 16 px above the nav. | Single column, sticky top bar, forms with a sticky bottom action bar (primary + secondary) above the nav/safe-area. |
 | 768 – 1023 | **Icon rail** 88 px: icon + `caption` label stacked, same active style. User menu at bottom. | Two-column forms; 3-column dish grid. |
 | ≥ 1024 | **Sidebar** 248 px: wordmark (lucide `Soup` in a leaf tile + `APP_NAME` in 900 weight), nav items 48 px (active: leaf-tint fill + `2px leaf face` border + `leaf-ink` label), user chip at the bottom (opens Menu: Settings, Sign out). | Content max-width 1100, centered; day-row schedule; side-by-side form columns. |
 
@@ -317,7 +316,7 @@ Mobile (360):
 │ └──────────┘  └──────────┘   │
 │                         (＋)  │  FAB
 ├──────────────────────────────┤
-│ Dishes  Plans  Groceries More│
+│    Dishes   Plans    More    │
 └──────────────────────────────┘
 ```
 Desktop (≥ 1024):
@@ -327,11 +326,10 @@ Desktop (≥ 1024):
 │          │ {🔍 Search dishes or ingredients            ✕}[A–Z▾]│
 │ ▣ Dishes │ (Heavy Meal)(Light Meal)(Shake)(Juice)…  Match: Any│
 │ Plans    │ ┌───────┐ ┌───────┐ ┌───────┐ ┌───────┐            │
-│ Groceries│ │ photo │ │ photo │ │ photo │ │ photo │            │
-│ Templates│ │ Name  │ │ Name  │ │ Name  │ │ Name  │            │
-│ Tags     │ │ chips │ │ chips │ │ chips │ │ chips │            │
-│ Settings │ └───────┘ └───────┘ └───────┘ └───────┘            │
-│ you@x.com│                                                    │
+│ Templates│ │ photo │ │ photo │ │ photo │ │ photo │            │
+│ Tags     │ │ Name  │ │ Name  │ │ Name  │ │ Name  │            │
+│ Settings │ │ chips │ │ chips │ │ chips │ │ chips │            │
+│ you@x.com│ └───────┘ └───────┘ └───────┘ └───────┘            │
 └──────────┴────────────────────────────────────────────────────┘
 ```
 Hierarchy: `DishesPage > PageHeader(AddDishButton) > SearchInput + SortSelect > TagFilterBar > ResultMeta > DishGrid > DishCard*` plus `EmptyState` / `NoResults`.

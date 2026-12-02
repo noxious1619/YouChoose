@@ -64,6 +64,52 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
   lg: "h-14 px-7 text-button-lg",
 };
 
+export interface ButtonStyleOptions {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  loading?: boolean;
+  fullWidth?: boolean;
+  disabled?: boolean;
+  className?: string;
+}
+
+/**
+ * Computes tactile 3D button classes so navigation links (`<Link>`) match `<Button>` styling cleanly.
+ */
+export function getButtonClassNames({
+  variant = "primary",
+  size = "md",
+  loading = false,
+  fullWidth = false,
+  disabled = false,
+  className,
+}: ButtonStyleOptions = {}): string {
+  const isDisabled = disabled || loading;
+  const isGhost = variant === "ghost";
+
+  return cn(
+    BASE_CLASSES,
+    SIZE_CLASSES[size],
+    fullWidth && "w-full",
+    isDisabled && !loading && isGhost && "text-hare hover:bg-transparent active:bg-transparent",
+    !isDisabled && VARIANT_CLASSES[variant],
+    !isDisabled && !isGhost && DEPTH_REST_CLASSES[variant][size],
+    disabled && !loading && !isGhost && DISABLED_3D_CLASSES[size],
+    loading &&
+      !isGhost &&
+      cn(
+        VARIANT_CLASSES[variant],
+        size === "sm" ? "shadow-depth-secondary-sm mb-[3px]" : "shadow-depth-secondary mb-[4px]",
+        variant === "primary" && "shadow-depth-leaf",
+        variant === "accent" && "shadow-depth-sky",
+        variant === "danger" && "shadow-depth-danger",
+        "cursor-wait hover:brightness-100 active:translate-y-0",
+      ),
+    size === "sm" && "min-h-10",
+    className,
+  );
+}
+
 /**
  * Tactile Kitchen 3D button with zero-blur hard underside shadow and press physics (docs/04 §4.2).
  */
@@ -84,9 +130,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   },
   ref,
 ) {
-  const isDisabled = disabled || loading;
-  const isGhost = variant === "ghost";
-
   return (
     <button
       ref={ref}
@@ -94,30 +137,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={disabled}
       aria-busy={loading || undefined}
       onClick={loading ? undefined : onClick}
-      className={cn(
-        BASE_CLASSES,
-        SIZE_CLASSES[size],
-        fullWidth && "w-full",
-        isDisabled && !loading && isGhost && "text-hare hover:bg-transparent active:bg-transparent",
-        !isDisabled && VARIANT_CLASSES[variant],
-        !isDisabled && !isGhost && DEPTH_REST_CLASSES[variant][size],
-        disabled && !loading && !isGhost && DISABLED_3D_CLASSES[size],
-        loading &&
-          !isGhost &&
-          cn(
-            VARIANT_CLASSES[variant],
-            size === "sm"
-              ? "shadow-depth-secondary-sm mb-[3px]"
-              : "shadow-depth-secondary mb-[4px]",
-            variant === "primary" && "shadow-depth-leaf",
-            variant === "accent" && "shadow-depth-sky",
-            variant === "danger" && "shadow-depth-danger",
-            "cursor-wait hover:brightness-100 active:translate-y-0",
-          ),
-        // Preserve 44px minimum touch target on compact 40px buttons via invisible outer hit area if needed
-        size === "sm" && "min-h-10",
+      className={getButtonClassNames({
+        variant,
+        size,
+        loading,
+        fullWidth,
+        disabled,
         className,
-      )}
+      })}
       {...rest}
     >
       <span className={cn("inline-flex items-center justify-center gap-2", loading && "invisible")}>

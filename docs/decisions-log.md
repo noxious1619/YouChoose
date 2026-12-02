@@ -42,3 +42,16 @@ Dated architectural and product scope decisions resolving ambiguities or approve
   1. Set `export const APP_NAME = "YouChoose";` in `src/lib/constants.ts` as the single source of truth for runtime display text (never hard-coded elsewhere in `src/`).
   2. Standardize repository/project identifiers (`package.json` `"name": "youchoose"`, `supabase/config.toml` `project_id = "youchoose"`, `README.md`, and all `docs/`).
   3. In `docs/07-stitch-design-catalog.md`, replace the prior brand-stripping rule so `"YouChoose"` is kept and any conflicting legacy brand label in Stitch mockups is stripped.
+
+---
+
+## DEC-004 — Remove Groceries from Global Navigation (`AppShell`)
+
+- **Date:** 2026-12-02
+- **Status:** Approved
+- **Affects:** `docs/01-product-spec.md` (`F10`, `S12`), `docs/04-ui-ux-design-system.md` (§6.1, §6.2, §7.2), `docs/06-implementation-roadmap.md` (Phase 7), `src/components/features/shell/AppShell.tsx`, `src/app/(app)/groceries/page.tsx`
+- **Context:** Every grocery list belongs strictly to an open meal plan. Having a top-level `Groceries` link in the global sidebar and mobile bottom bar added unnecessary chrome alongside each plan's `Schedule | Groceries` tab switcher. (`DEC-003` was already allocated above, so this refinement is logged as `DEC-004`.)
+- **Decision:**
+  1. Remove `Groceries` from `NAV_DESTINATIONS` in `AppShell.tsx`: desktop sidebar & tablet icon rail show `Dishes · Plans · Templates · Tags · Settings`; mobile bottom nav uses a 3-column layout (`Dishes · Plans · More`).
+  2. Users reach a plan's grocery list via its `Schedule | Groceries` tab bar (`/plans/[id]/groceries`).
+  3. Keep `/groceries` (`S12`) working cleanly for direct URLs and bookmarks: redirect authenticated users to `/plans/{mostRecentlyUpdatedPlanId}/groceries`, or to `/plans` when no plan exists yet.

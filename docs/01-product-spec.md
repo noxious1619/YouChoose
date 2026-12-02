@@ -132,7 +132,7 @@ Limit breaches return `422 LIMIT_REACHED` (see 03). The UI disables the triggeri
 7. Every edit persists immediately; the Groceries tab always reflects the latest plan.
 
 ### F10 — Groceries
-1. Plan → **Groceries** tab (or bottom nav "Groceries", which opens the most recently updated plan).
+1. Plan → **Groceries** tab (with direct URL shortcut `/groceries` redirecting to the most recently updated plan).
 2. Pick People `1 / 2 / 3 / 4+` — quantities rescale instantly and the choice is saved on the plan.
 3. Tick items as they go in the basket; ticked items move to a "Got it" section. "Uncheck all" resets.
 4. **Copy list** copies a plain-text list to the clipboard.
@@ -231,7 +231,7 @@ Behavior:
 - **Footer note:** "Totals only. YouChoose doesn't track what you already have."
 
 ### S12 Groceries shortcut — `/groceries`
-- Redirects to `/plans/{mostRecentlyUpdatedPlanId}/groceries`; with no plans shows the S8 empty state.
+- Bookmark/direct-URL shortcut: redirects to `/plans/{mostRecentlyUpdatedPlanId}/groceries`, or `/plans` when the user has no plans yet (per `DEC-004`).
 
 ### S13 Templates — `/templates`
 - Cards: name, "Default" badge, slot chips in order; menu: Edit, Make default, Delete. **New template** button.

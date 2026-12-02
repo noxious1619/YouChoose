@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { GROCERIES_QUERY_KEYS } from "@/hooks/grocery-keys";
 import { DISHES_QUERY_KEYS } from "@/hooks/useDishes";
 import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api/fetcher";
 import type { PlanTimeframe } from "@/lib/constants";
@@ -67,6 +68,9 @@ export function useGeneratePlanMutation() {
       queryClient.setQueryData(PLANS_QUERY_KEYS.warnings(result.plan.id), result.warnings);
       void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEYS.list });
       void queryClient.invalidateQueries({ queryKey: DISHES_QUERY_KEYS.all });
+      void queryClient.invalidateQueries({
+        queryKey: GROCERIES_QUERY_KEYS.detail(result.plan.id),
+      });
     },
   });
 }
@@ -145,6 +149,7 @@ export function useUpdatePlanMutation() {
     onSuccess: (updated) => {
       queryClient.setQueryData(PLANS_QUERY_KEYS.detail(updated.id), updated);
       void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEYS.list });
+      void queryClient.invalidateQueries({ queryKey: GROCERIES_QUERY_KEYS.detail(updated.id) });
     },
   });
 }
@@ -173,8 +178,10 @@ export function useDeletePlanMutation() {
     onSuccess: (_, planId) => {
       queryClient.removeQueries({ queryKey: PLANS_QUERY_KEYS.detail(planId) });
       queryClient.removeQueries({ queryKey: PLANS_QUERY_KEYS.warnings(planId) });
+      queryClient.removeQueries({ queryKey: GROCERIES_QUERY_KEYS.detail(planId) });
       void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEYS.list });
       void queryClient.invalidateQueries({ queryKey: DISHES_QUERY_KEYS.all });
+      void queryClient.invalidateQueries({ queryKey: GROCERIES_QUERY_KEYS.detail(planId) });
     },
   });
 }
@@ -190,6 +197,7 @@ export function useReshufflePlanMutation(planId: string) {
       queryClient.setQueryData(PLANS_QUERY_KEYS.warnings(planId), result.warnings);
       void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEYS.list });
       void queryClient.invalidateQueries({ queryKey: DISHES_QUERY_KEYS.all });
+      void queryClient.invalidateQueries({ queryKey: GROCERIES_QUERY_KEYS.detail(planId) });
     },
   });
 }
@@ -251,6 +259,7 @@ export function useSwapSlotDishMutation(planId: string) {
       });
       void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEYS.list });
       void queryClient.invalidateQueries({ queryKey: DISHES_QUERY_KEYS.all });
+      void queryClient.invalidateQueries({ queryKey: GROCERIES_QUERY_KEYS.detail(planId) });
     },
   });
 }
@@ -289,6 +298,7 @@ export function useRerollPlanSlotMutation(planId: string) {
       });
       void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEYS.list });
       void queryClient.invalidateQueries({ queryKey: DISHES_QUERY_KEYS.all });
+      void queryClient.invalidateQueries({ queryKey: GROCERIES_QUERY_KEYS.detail(planId) });
     },
   });
 }
@@ -322,6 +332,7 @@ export function useRemovePlanSlotMutation(planId: string) {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEYS.list });
       void queryClient.invalidateQueries({ queryKey: DISHES_QUERY_KEYS.all });
+      void queryClient.invalidateQueries({ queryKey: GROCERIES_QUERY_KEYS.detail(planId) });
     },
   });
 }
@@ -356,6 +367,7 @@ export function useAddDaySlotMutation(planId: string) {
       });
       void queryClient.invalidateQueries({ queryKey: PLANS_QUERY_KEYS.list });
       void queryClient.invalidateQueries({ queryKey: DISHES_QUERY_KEYS.all });
+      void queryClient.invalidateQueries({ queryKey: GROCERIES_QUERY_KEYS.detail(planId) });
     },
   });
 }

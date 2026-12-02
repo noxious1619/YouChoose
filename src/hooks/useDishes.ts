@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { GROCERIES_QUERY_KEYS } from "@/hooks/grocery-keys";
 import { INGREDIENTS_QUERY_KEY } from "@/hooks/useIngredients";
 import { TAGS_QUERY_KEY } from "@/hooks/useTags";
 import { apiDelete, apiGet, apiPost, apiPut, apiPutFormData } from "@/lib/api/fetcher";
@@ -51,6 +52,7 @@ export function useSaveDishMutation() {
       void queryClient.invalidateQueries({ queryKey: DISHES_QUERY_KEYS.index });
       void queryClient.invalidateQueries({ queryKey: TAGS_QUERY_KEY });
       void queryClient.invalidateQueries({ queryKey: INGREDIENTS_QUERY_KEY });
+      void queryClient.invalidateQueries({ queryKey: GROCERIES_QUERY_KEYS.all });
     },
   });
 }
@@ -68,6 +70,7 @@ export function useDeleteDishMutation() {
       void queryClient.invalidateQueries({ queryKey: DISHES_QUERY_KEYS.index });
       void queryClient.invalidateQueries({ queryKey: TAGS_QUERY_KEY });
       void queryClient.invalidateQueries({ queryKey: INGREDIENTS_QUERY_KEY });
+      void queryClient.invalidateQueries({ queryKey: GROCERIES_QUERY_KEYS.all });
     },
   });
 }

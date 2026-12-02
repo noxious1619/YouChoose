@@ -108,6 +108,16 @@ test.describe("Phase 3 Auth, Gatekeeper, 404, Logo & Responsive Shell", () => {
     await expect(page.getByText("Name saved")).toBeVisible();
 
     // Check responsive AppShell without horizontal overflow across 1280 / 768 / 360
+    // Per DEC-004, Groceries is intentionally omitted from global sidebar/rail/bottom nav.
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const desktopNav = page.getByRole("navigation", { name: "Main navigation" });
+    await expect(desktopNav.getByRole("link", { name: "Dishes" })).toBeVisible();
+    await expect(desktopNav.getByRole("link", { name: "Plans" })).toBeVisible();
+    await expect(desktopNav.getByRole("link", { name: "Templates" })).toBeVisible();
+    await expect(desktopNav.getByRole("link", { name: "Tags" })).toBeVisible();
+    await expect(desktopNav.getByRole("link", { name: "Settings" })).toBeVisible();
+    await expect(desktopNav.getByRole("link", { name: "Groceries" })).toHaveCount(0);
+
     for (const width of [1280, 768, 360]) {
       await page.setViewportSize({ width, height: 800 });
       const overflow = await page.evaluate(
@@ -116,11 +126,17 @@ test.describe("Phase 3 Auth, Gatekeeper, 404, Logo & Responsive Shell", () => {
       expect(overflow).toBe(false);
     }
 
-    // Open mobile More sheet on 360 px width
+    // Verify 360 px mobile bottom nav (Dishes · Plans · More, no Groceries) & More sheet
+    const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
+    await expect(mobileNav.getByRole("link", { name: "Dishes" })).toBeVisible();
+    await expect(mobileNav.getByRole("link", { name: "Plans" })).toBeVisible();
+    await expect(mobileNav.getByRole("link", { name: "Groceries" })).toHaveCount(0);
+
     await page.getByRole("button", { name: "More destinations" }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await expect(page.getByRole("link", { name: /Templates/i })).toBeVisible();
     await expect(page.getByRole("link", { name: /Tags/i })).toBeVisible();
+    await expect(page.getByRole("dialog").getByRole("link", { name: /Groceries/i })).toHaveCount(0);
     await page.keyboard.press("Escape");
 
     // Delete account cleanly requiring typed DELETE

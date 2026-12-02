@@ -8,7 +8,6 @@ import {
   LogOut,
   MoreHorizontal,
   Settings,
-  ShoppingBasket,
   Tags,
   User,
   UtensilsCrossed,
@@ -34,7 +33,6 @@ interface NavDestination {
 const NAV_DESTINATIONS: readonly NavDestination[] = [
   { label: "Dishes", href: "/dishes", icon: UtensilsCrossed, inBottomNav: true },
   { label: "Plans", href: "/plans", icon: CalendarDays, inBottomNav: true },
-  { label: "Groceries", href: "/groceries", icon: ShoppingBasket, inBottomNav: true },
   {
     label: "Templates",
     href: "/templates",
@@ -59,7 +57,7 @@ const NAV_DESTINATIONS: readonly NavDestination[] = [
 ] as const;
 
 function isRouteActive(pathname: string, href: string): boolean {
-  // Per docs/04 §6.1: /plans/[id]/groceries stays highlighted on Plans, not Groceries shortcut.
+  // Groceries lives inside /plans/[id]/groceries, so it naturally highlights Plans.
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -69,10 +67,10 @@ export interface AppShellProps {
 }
 
 /**
- * Responsive authenticated shell matching docs/04 §6:
+ * Responsive authenticated shell matching docs/04 §6 (amended by DEC-004):
  * - >= 1024 px: 248 px sidebar with custom lockup & bottom user chip
  * - 768–1023 px: 88 px icon rail with compact custom mark
- * - < 768 px: 64 px + safe-area bottom nav (`Dishes · Plans · Groceries · More`) + tactile More sheet
+ * - < 768 px: 64 px + safe-area bottom nav (`Dishes · Plans · More`) + tactile More sheet
  */
 export function AppShell({ initialUser, children }: AppShellProps) {
   const pathname = usePathname();
@@ -251,7 +249,7 @@ export function AppShell({ initialUser, children }: AppShellProps) {
         aria-label="Mobile navigation"
         className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-swan bg-snow px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden"
       >
-        <div className="mx-auto grid max-w-md grid-cols-4 gap-1">
+        <div className="mx-auto grid max-w-md grid-cols-3 gap-1">
           {bottomNavItems.map((item) => {
             const Icon = item.icon;
             const active = isRouteActive(pathname, item.href);

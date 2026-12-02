@@ -74,11 +74,11 @@ test.describe("Phase 6 Meal Plans & Schedule Editing E2E", () => {
     // + Add meal must be hidden in View mode
     await expect(page.getByRole("button", { name: "Add meal" })).toHaveCount(0);
 
-    // Check Groceries placeholder tab round-trip
+    // Check Groceries tab round-trip (S10 <-> S11)
     await page.getByRole("tab", { name: "Groceries" }).click();
     await expect(page).toHaveURL(/\/plans\/[0-9a-f-]+\/groceries$/);
-    await expect(page.getByRole("heading", { name: "Groceries coming next" })).toBeVisible();
-    await page.getByRole("link", { name: "Back to schedule" }).last().click();
+    await expect(page.getByRole("heading", { name: "To buy" })).toBeVisible();
+    await page.getByRole("tab", { name: "Schedule" }).click();
     await expect(page).toHaveURL(/\/plans\/[0-9a-f-]+$/);
 
     // 5. Switch to Edit Mode -> Swap empty Light Snack slot ("Show all dishes" auto-enabled!)
