@@ -26,7 +26,7 @@ function isSuccessEnvelope<T>(value: unknown): value is ApiSuccessEnvelope<T> {
   return typeof value === "object" && value !== null && "data" in value;
 }
 
-async function requestJson<T>(
+async function executeFetch<T>(
   path: string,
   init: RequestInit & { bodyJson?: unknown } = {},
 ): Promise<T> {
@@ -96,19 +96,27 @@ async function requestJson<T>(
 }
 
 export function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
-  return requestJson<T>(path, { ...init, method: "GET" });
+  return executeFetch<T>(path, { ...init, method: "GET" });
 }
 
 export function apiPost<T>(path: string, bodyJson?: unknown, init?: RequestInit): Promise<T> {
-  return requestJson<T>(path, { ...init, method: "POST", bodyJson });
+  return executeFetch<T>(path, { ...init, method: "POST", bodyJson });
 }
 
 export function apiPut<T>(path: string, bodyJson?: unknown, init?: RequestInit): Promise<T> {
-  return requestJson<T>(path, { ...init, method: "PUT", bodyJson });
+  return executeFetch<T>(path, { ...init, method: "PUT", bodyJson });
+}
+
+export function apiPutFormData<T>(
+  path: string,
+  formData: FormData,
+  init?: RequestInit,
+): Promise<T> {
+  return executeFetch<T>(path, { ...init, method: "PUT", body: formData });
 }
 
 export function apiPatch<T>(path: string, bodyJson?: unknown, init?: RequestInit): Promise<T> {
-  return requestJson<T>(path, { ...init, method: "PATCH", bodyJson });
+  return executeFetch<T>(path, { ...init, method: "PATCH", bodyJson });
 }
 
 export function apiDelete<T = void>(
@@ -116,5 +124,5 @@ export function apiDelete<T = void>(
   bodyJson?: unknown,
   init?: RequestInit,
 ): Promise<T> {
-  return requestJson<T>(path, { ...init, method: "DELETE", bodyJson });
+  return executeFetch<T>(path, { ...init, method: "DELETE", bodyJson });
 }

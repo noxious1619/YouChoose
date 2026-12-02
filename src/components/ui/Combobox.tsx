@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { cn } from "@/lib/utils/cn";
 
 export interface ComboboxOption {
@@ -20,6 +20,7 @@ export interface ComboboxProps {
   disabled?: boolean;
   onKeyDownEnterEmpty?: () => void;
   renderPrefixMatch?: (label: string, query: string) => ReactNode;
+  inputRef?: Ref<HTMLInputElement>;
   className?: string;
 }
 
@@ -52,6 +53,7 @@ export function Combobox({
   disabled,
   onKeyDownEnterEmpty,
   renderPrefixMatch = defaultRenderMatch,
+  inputRef,
   className,
 }: ComboboxProps) {
   const inputId = useId();
@@ -127,6 +129,7 @@ export function Combobox({
       ) : null}
 
       <input
+        ref={inputRef}
         id={inputId}
         type="text"
         role="combobox"

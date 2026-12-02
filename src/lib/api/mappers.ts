@@ -1,7 +1,11 @@
 import type { User } from "@supabase/supabase-js";
-import type { TagColor } from "@/lib/constants";
+import type { IngredientUnit, TagColor } from "@/lib/constants";
 import type {
   AuthProvider,
+  DishDTO,
+  DishIndexItem,
+  DishIngredientDTO,
+  DishTagDTO,
   MeDTO,
   TagDTO,
   TagRef,
@@ -82,6 +86,75 @@ export function mapTemplateToDTO(
     name: row.name,
     isDefault: row.is_default,
     slots: [...slots].sort((a, b) => a.position - b.position),
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+export interface DishIndexDbRow {
+  id: string;
+  name: string;
+  image_path: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export function mapDishToIndexItem(
+  row: DishIndexDbRow,
+  tagIds: string[],
+  ingredientNames: string[],
+  imageUrl: string | null,
+): DishIndexItem {
+  return {
+    id: row.id,
+    name: row.name,
+    imageUrl,
+    tagIds,
+    ingredientNames,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+export interface DishDetailDbRow extends DishIndexDbRow {
+  instructions: string | null;
+  youtube_url: string | null;
+  youtube_video_id: string | null;
+}
+
+export interface DishIngredientDbRow {
+  id: string;
+  name: string;
+  quantity: number;
+  unit: IngredientUnit;
+}
+
+export function mapDishToDTO(
+  row: DishDetailDbRow,
+  tags: DishTagDTO[],
+  ingredients: readonly DishIngredientDbRow[],
+  imageUrl: string | null,
+  plannedSlotCount: number,
+): DishDTO {
+  const mappedIngredients: DishIngredientDTO[] = ingredients.map((ing) => ({
+    id: ing.id,
+    name: ing.name,
+    quantity: Number(ing.quantity),
+    unit: ing.unit,
+  }));
+
+  return {
+    id: row.id,
+    name: row.name,
+    instructions: row.instructions,
+    youtubeUrl: row.youtube_url,
+    youtubeVideoId: row.youtube_video_id,
+    imageUrl,
+    tags,
+    ingredients: mappedIngredients,
+    usage: {
+      plannedSlotCount,
+    },
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
