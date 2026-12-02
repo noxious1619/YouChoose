@@ -114,6 +114,14 @@ export async function deleteAccount(userId: string): Promise<void> {
     }
   }
 
+  // Delete meal plans explicitly before auth.admin.deleteUser: when auth.users cascades onto dishes,
+  // meal_plan_slots' ON DELETE SET NULL (dish_id) trigger touch_plan_on_slot_change() executes
+  // as supabase_auth_admin, which lacks UPDATE privileges on public.meal_plans (SQLSTATE 42501).
+  const { error: plansDeleteError } = await admin.from("meal_plans").delete().eq("user_id", userId);
+  if (plansDeleteError) {
+    throw new AppError("INTERNAL", "Unable to delete meal plans.");
+  }
+
   const { error: deleteError } = await admin.auth.admin.deleteUser(userId);
   if (deleteError) {
     throw new AppError("INTERNAL", "Unable to delete account.");

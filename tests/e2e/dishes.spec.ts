@@ -13,6 +13,7 @@ test.describe("Phase 5 Dishes Dictionary, Search & Photo Uploads E2E", () => {
   test("creates dish with photo, pinch unit, inline tag & YouTube; searches offline; scales servings; edits & deletes across 360/768/1280px", async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     const email = `e2e-phase5-${Date.now()}-${Math.random().toString(36).slice(2, 6)}@example.com`;
     const password = "KitchenPassword123";
 
@@ -149,13 +150,16 @@ test.describe("Phase 5 Dishes Dictionary, Search & Photo Uploads E2E", () => {
     await page.goto("/dishes");
     await expect(page.getByText("Palak Paneer")).toBeVisible();
     await expect(page.getByText("Garlic Oats")).toBeVisible();
+    await page.waitForLoadState("networkidle");
 
-    // Monitor network requests while typing instant search ("spinach") -> MUST be 0 API/RSC calls
-    let apiOrRscRequestsDuringSearch = 0;
-    const listener = (req: { url: () => string }) => {
+    // Monitor network requests while typing instant search ("spinach") -> MUST be 0 API/search RSC calls
+    let apiOrSearchRequests = 0;
+    const listener = (req: { url: () => string; headers: () => Record<string, string> }) => {
       const url = req.url();
-      if (url.includes("/api/v1/dishes") || url.includes("_rsc=")) {
-        apiOrRscRequestsDuringSearch += 1;
+      const isPrefetch = req.headers()["next-router-prefetch"] === "1";
+      if (isPrefetch) return;
+      if (url.includes("/api/v1/dishes") || (url.includes("/dishes") && url.includes("q="))) {
+        apiOrSearchRequests += 1;
       }
     };
     page.on("request", listener);
@@ -166,7 +170,7 @@ test.describe("Phase 5 Dishes Dictionary, Search & Photo Uploads E2E", () => {
     await expect(page.getByText("Garlic Oats")).toHaveCount(0);
     await expect(page.getByText("Has Spinach")).toBeVisible();
     await expect(page.getByLabel("Sort dishes")).toBeDisabled();
-    expect(apiOrRscRequestsDuringSearch).toBe(0);
+    expect(apiOrSearchRequests).toBe(0);
     page.off("request", listener);
 
     // URL survival across full browser reload

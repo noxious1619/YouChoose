@@ -4,7 +4,9 @@ import {
   addDays,
   autoName,
   endDate,
+  formatDateRangeLabel,
   formatDayLabel,
+  formatLocalCalendarDate,
   formatShortDate,
   isValidCalendarDate,
 } from "@/lib/domain/dates";
@@ -73,6 +75,13 @@ describe("dates & autoName (docs/03 §3.5, §8)", () => {
     expect(autoName("week", "2026-12-01")).toBe("Week of 1 Dec");
     expect(autoName("month", "2026-12-01")).toBe("30 days from 1 Dec");
     expect(autoName("month", "2026-09-30").length).toBeLessThanOrEqual(60);
+  });
+
+  it("formats local calendar dates and human date ranges cleanly", () => {
+    const sample = new Date(2026, 11, 2, 23, 55, 0);
+    expect(formatLocalCalendarDate(sample)).toBe("2026-12-02");
+    expect(formatDateRangeLabel("2026-12-01", "2026-12-01")).toBe("1 Dec");
+    expect(formatDateRangeLabel("2026-12-01", "2026-12-07")).toBe("1 Dec – 7 Dec");
   });
 });
 

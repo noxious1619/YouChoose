@@ -116,3 +116,24 @@ export function autoName(timeframe: PlanTimeframe, startDate: string): string {
         : `30 days from ${short}`;
   return raw.slice(0, 60);
 }
+
+/**
+ * Formats a `Date` in the caller's local calendar timezone as `YYYY-MM-DD` (docs/03 §8).
+ */
+export function formatLocalCalendarDate(date: Date = new Date()): string {
+  const y = String(date.getFullYear()).padStart(4, "0");
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+/**
+ * Formats an inclusive plan range ("1 Dec" for single-day, "1 Dec – 7 Dec" for multi-day).
+ */
+export function formatDateRangeLabel(startDate: string, endDate: string): string {
+  const startLabel = formatShortDate(startDate);
+  if (startDate === endDate) {
+    return startLabel;
+  }
+  return `${startLabel} – ${formatShortDate(endDate)}`;
+}
